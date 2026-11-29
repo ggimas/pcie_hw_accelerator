@@ -16,3 +16,6 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+
+# Locally saved design-exploration source; URL is recorded in SPEC.md
+pcie gen 3 phy mouser - Google Search.pdf
