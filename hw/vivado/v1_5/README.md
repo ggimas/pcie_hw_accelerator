@@ -38,10 +38,12 @@ Project created at `~/vivado_projects/au7p_ddr4/au7p_ddr4.xpr`.
 
 ## Next steps
 
-1. Run I/O planning for the DDR4 interface (MIG handles most pins; verify
+1. Instantiate the MIG in the top module (currently ports are tied off) — DONE.
+   The MIG (ddr4_0) is instantiated with physical pins connected and app
+   interface tied off for the skeleton.
+2. Run I/O planning for the DDR4 interface (MIG handles most pins; verify
    against the 96-ball FBGA pinout).
-2. Instantiate the MIG in the top module (currently ports are tied off).
-3. Synthesise and check timing.
+3. Synthesise and check timing — DONE (synth_design Complete!).
 4. Verify DS931 rate limit for the AU7P speed grade.
 
 Target part: `xcau7p-sbvc484-2-i` (AU7P, SBVC484, speed grade -2,

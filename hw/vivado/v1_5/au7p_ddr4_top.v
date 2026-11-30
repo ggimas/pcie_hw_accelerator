@@ -4,11 +4,11 @@
 //
 // Target board: M.2 2280, pcie_snn_v1_5 (AU7P + 1x x16 DDR4).
 // PCIe IP: pcie4c_uscale_plus (Gen3, x4, endpoint, BAR0 256 KB, MSI 4 vectors).
-// DDR4: MIG (ddr4 IP, x16, 2400 MT/s, using Micron MT40A256M16GE-083E as
-//       the closest supported equivalent to ISSI IS43QR16256B-083RBL).
+// DDR4: MIG (ddr4 IP, x16, 2400 MT/s, Micron MT40A256M16GE-083E as
+//       closest supported equivalent to ISSI IS43QR16256B-083RBL).
 //
 // Status: SKELETON.  AXI4-Stream and DDR4 user interfaces are tied off.
-// See hw/vivado/README.md.
+// See hw/vivado/v1_5/README.md.
 // ---------------------------------------------------------------------------
 `timescale 1ns / 1ps
 
@@ -27,16 +27,16 @@ module au7p_ddr4_top (
     output wire [3:0]  pci_exp_txn,
 
     // DDR4 interface (x16).
-    output wire [13:0] c0_ddr4_adr,
+    output wire [16:0] c0_ddr4_adr,
     output wire [1:0]  c0_ddr4_ba,
-    output wire [1:0]  c0_ddr4_bg,
+    output wire [0:0]  c0_ddr4_bg,
     output wire        c0_ddr4_reset_n,
     output wire        c0_ddr4_act_n,
-    output wire        c0_ddr4_ck_t,
-    output wire        c0_ddr4_ck_c,
-    output wire        c0_ddr4_cke,
-    output wire        c0_ddr4_cs_n,
-    output wire        c0_ddr4_odt,
+    output wire [0:0]  c0_ddr4_ck_t,
+    output wire [0:0]  c0_ddr4_ck_c,
+    output wire [0:0]  c0_ddr4_cke,
+    output wire [0:0]  c0_ddr4_cs_n,
+    output wire [0:0]  c0_ddr4_odt,
     inout  wire [15:0] c0_ddr4_dq,
     inout  wire [1:0]  c0_ddr4_dqs_t,
     inout  wire [1:0]  c0_ddr4_dqs_c,
@@ -116,9 +116,44 @@ module au7p_ddr4_top (
         .cfg_req_pm_transition_l23_ready (1'b0)
     );
 
-    // DDR4 MIG instance — ports tied off for skeleton.
-    // In production, connect the MIG's AXI4 interface to the PCIe BAR.
-    // The MIG IP (ddr4_0) is generated separately; instantiate here when
-    // the I/O plan is complete.
+    // DDR4 MIG (x16, 2400 MT/s).  App interface tied off for skeleton.
+    // The MIG provides c0_ddr4_ui_clk (user clock) and c0_ddr4_ui_clk_sync_rst.
+    ddr4_0 u_ddr4 (
+        .sys_rst                  (1'b0),
+        .c0_sys_clk_p             (sys_clk),
+        .c0_sys_clk_n             (1'b0),
+        .c0_ddr4_act_n            (c0_ddr4_act_n),
+        .c0_ddr4_adr              (c0_ddr4_adr),
+        .c0_ddr4_ba               (c0_ddr4_ba),
+        .c0_ddr4_bg               (c0_ddr4_bg),
+        .c0_ddr4_cke              (c0_ddr4_cke),
+        .c0_ddr4_odt              (c0_ddr4_odt),
+        .c0_ddr4_cs_n             (c0_ddr4_cs_n),
+        .c0_ddr4_ck_t             (c0_ddr4_ck_t),
+        .c0_ddr4_ck_c             (c0_ddr4_ck_c),
+        .c0_ddr4_reset_n          (c0_ddr4_reset_n),
+        .c0_ddr4_dm_dbi_n         (c0_ddr4_dm_dbi_n),
+        .c0_ddr4_dq               (c0_ddr4_dq),
+        .c0_ddr4_dqs_c            (c0_ddr4_dqs_c),
+        .c0_ddr4_dqs_t            (c0_ddr4_dqs_t),
+        .c0_init_calib_complete   (),
+        .c0_ddr4_ui_clk           (),
+        .c0_ddr4_ui_clk_sync_rst (),
+        .dbg_clk                  (),
+        .c0_ddr4_app_addr         (28'b0),
+        .c0_ddr4_app_cmd          (3'b0),
+        .c0_ddr4_app_en           (1'b0),
+        .c0_ddr4_app_hi_pri       (1'b0),
+        .c0_ddr4_app_wdf_data     (128'b0),
+        .c0_ddr4_app_wdf_end      (1'b0),
+        .c0_ddr4_app_wdf_mask     (16'b0),
+        .c0_ddr4_app_wdf_wren     (1'b0),
+        .c0_ddr4_app_rd_data      (),
+        .c0_ddr4_app_rd_data_end  (),
+        .c0_ddr4_app_rd_data_valid(),
+        .c0_ddr4_app_rdy          (),
+        .c0_ddr4_app_wdf_rdy      (),
+        .dbg_bus                  ()
+    );
 
 endmodule
