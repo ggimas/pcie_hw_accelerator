@@ -36,4 +36,5 @@ hw/lib/data/au7p_sbvc484_pin_report.json
 .Xil/
 *.jou
 *.log
+*.pb
 vivado_featurestore.json

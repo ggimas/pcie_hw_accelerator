@@ -34,11 +34,14 @@ opened in the GUI with `vivado ~/vivado_projects/au7p_pcie/au7p_pcie.xpr`.
 
 ## Next steps (not yet done)
 
-1. **I/O planning + XDC fill-in** — assign PERST#, refclk (IBUFDS_GTE4),
+1. **HyperRAM controller** — DONE: skeleton in `src/hyperram_ctrl.v` with
+   single 16-bit read/write, configurable initial latency, and a testbench
+   (`tb/tb_hyperram_ctrl.v`) that compiles and runs.  Needs: burst mode,
+   full DDR (both edges), RWDS-driven refresh latency, and IDDR/ODDR
+   primitives for production timing.
+2. **I/O planning + XDC fill-in** — assign PERST#, refclk (IBUFDS_GTE4),
    GTH lane pins and HyperRAM pins; run implementation + timing closure.
-   *Blocked on board-level pin assignment; synthesis is clean.*
-2. **HyperRAM controller RTL** — custom controller for the two 512 Mb sites
-   (or MIG for the v1.5 DDR4 variant).
+   *Blocked on board-level pin assignment.*
 3. **v2 still gated** — AMD CMVB529 per-pin file, Vivado XCSU65P/CMVB529
    part support, exact OPN, FAE bitstream access.
 
