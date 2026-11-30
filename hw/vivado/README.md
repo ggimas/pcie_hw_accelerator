@@ -40,10 +40,10 @@ opened in the GUI with `vivado ~/vivado_projects/au7p_pcie/au7p_pcie.xpr`.
    `constraints/au7p_pcie.xdc`).  Remaining: assign sys_clk_p/n (refclk) to
    M.2 edge pins, then run implementation + timing closure.
 2. **HyperRAM controller** — DONE: `src/hyperram_ctrl.v` with single/burst
-   16-bit read/write, configurable initial latency, RWDS-driven refresh
-   extension, IDDR/ODDR skeleton (`USE_IDDR_ODDR`), and a testbench
-   (`tb/tb_hyperram_ctrl.v`) that compiles and runs.  Needs: full DDR
-   (IDDR/ODDR enabled), production timing closure.
+   16-bit read/write, configurable initial latency, RWDS-driven refresh,
+   IDDR/ODDR skeleton (`USE_IDDR_ODDR`) verified to synthesize for AU7P, and
+   testbenches (`tb/tb_hyperram_ctrl.v`, `tb/tb_hyperram_ddr.v`) that
+   compile and run.  Needs: production timing closure.
 3. **v2 still gated** — AMD CMVB529 per-pin file, Vivado XCSU65P/CMVB529
    part support, exact OPN, FAE bitstream access.
 
