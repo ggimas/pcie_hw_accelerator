@@ -29,14 +29,22 @@ module au7p_pcie_top (
 );
 
     // Single-ended 100 MHz reference clock.
-    wire sys_clk;
+    wire sys_clk_raw;
     IBUFDS #(
         .DIFF_TERM  ("FALSE"),
         .IOSTANDARD ("DEFAULT")
     ) u_ibufds_refclk (
         .I  (sys_clk_p),
         .IB (sys_clk_n),
-        .O  (sys_clk)
+        .O  (sys_clk_raw)
+    );
+
+    // Global clock buffer so the refclk can reach the PCIe IP's core and GTH
+    // clock pins (which live in different clock regions).
+    wire sys_clk;
+    BUFG u_bufg_refclk (
+        .I (sys_clk_raw),
+        .O (sys_clk)
     );
 
     // PCIe hard block (Gen3 x4 endpoint).  AXI4-Stream and config-management
@@ -44,7 +52,7 @@ module au7p_pcie_top (
     // link-status are connected.
     pcie4c_0 u_pcie4c (
         .sys_clk            (sys_clk),
-        .sys_clk_gt         (sys_clk),
+        .sys_clk_gt         (1'b0),   // GTH refclk tied off for skeleton; use IBUFDS_GTE4 in production
         .sys_reset          (sys_rst_n),
 
         .pci_exp_rxp        (pci_exp_rxp),

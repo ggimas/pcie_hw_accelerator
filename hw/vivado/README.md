@@ -34,17 +34,13 @@ opened in the GUI with `vivado ~/vivado_projects/au7p_pcie/au7p_pcie.xpr`.
 
 ## Next steps (not yet done)
 
-1. Run Vivado I/O planning / pin assignment for the M.2 edge connector and
-   the HyperRAM sites; fill in `constraints/au7p_pcie.xdc`.
-2. ~~Instantiate the PCIe Gen3 x4 endpoint IP~~ — DONE: `pcie4c_uscale_plus`
-   (Gen3, x4, endpoint, BAR0 256 KB, MSI 4 vectors) is instantiated in
-   `src/au7p_pcie_top.v` and synthesises cleanly.
-3. Add the HyperRAM controller RTL (or MIG for the v1.5 DDR4 variant).
-4. Synthesise and check timing; resolve any licence-gated features (none
-   expected on BASIC for this flow).
-5. Generate the bitstream only after the part, speed grade and FAE access are
-   confirmed (§1.18).  Do not generate a bitstream for an ES device without
-   AMD's approval.
+1. **I/O planning + XDC fill-in** — assign PERST#, refclk (IBUFDS_GTE4),
+   GTH lane pins and HyperRAM pins; run implementation + timing closure.
+   *Blocked on board-level pin assignment; synthesis is clean.*
+2. **HyperRAM controller RTL** — custom controller for the two 512 Mb sites
+   (or MIG for the v1.5 DDR4 variant).
+3. **v2 still gated** — AMD CMVB529 per-pin file, Vivado XCSU65P/CMVB529
+   part support, exact OPN, FAE bitstream access.
 
 Target part: `xcau7p-sbvc484-2-i` (AU7P, SBVC484, speed grade -2,
 industrial).  Vivado 2026.2 has no XCSU65P/CMVB529 support, so this project

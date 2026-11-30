@@ -3,6 +3,11 @@
 # Pin and timing constraints for the AU7P (XCAU7P-SBVC484-2-I) PCIe board.
 # Placeholders only: lane/refclk/PERST locations are filled in during I/O
 # planning (SPEC 1.19.1).  Do not fabricate from this file.
+#
+# NOTE: full implementation (place & route) of the pcie4c_0 IP requires the
+# GTH transceiver and refclk pins to be assigned (they are dedicated pins that
+# cannot be auto-placed without constraints).  Synthesis passes cleanly; routing
+# fails until I/O planning is complete.  This is expected at the skeleton stage.
 # ---------------------------------------------------------------------------
 
 # PCIe 100 MHz reference clock (differential) from the M.2 edge connector.
