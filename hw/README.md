@@ -39,7 +39,23 @@ hw/
   `lpddr4-issi.pdf` from the manufacturers' public pages and place them there.
 - `lib/data/` reports are committable.
 
-## Status of the CAD flow (SPEC §1.19.3)
+## FreeRouting (preliminary routing)
+
+FreeRouting v2.6.0 is installed at `~/.local/share/freerouting/freerouting.jar`.
+A minimal routing-test board (`hw/project/routing_test/routing_test.kicad_pcb`)
+with 11 nets connecting the FPGA to a HyperRAM is provided for escape-routing
+feasibility testing.
+
+Workflow:
+1. Open `routing_test.kicad_pcb` in KiCad PCB editor.
+2. File → Export → Specctra DSN → save as `routing_test.dsn`.
+3. Run: `java -jar ~/.local/share/freerouting/freerouting.jar -de routing_test.dsn -do routing_test.ses -mp 100`
+4. In KiCad: File → Import → Specctra Session → select `routing_test.ses`.
+5. Review routing results and layer usage.
+
+Note: the real boards have no nets (no schematic captured yet), so
+FreeRouting cannot route them. The routing-test board is a minimal surrogate
+for BGA escape feasibility only.
 
 1. KiCad skeleton: done (two projects, M.2 2280 outline, placement, reserved
    areas, net classes, DRC rules).

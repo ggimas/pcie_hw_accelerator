@@ -32,8 +32,9 @@ hw/lib/data/au7p_sbvc484_pin_report.json
 # Xilinx/Vivado licence files (personal, host-locked)
 *.lic
 
-# Vivado working directories
-.Xil/
+# FreeRouting generated files
+*.dsn
+*.ses
 *.jou
 *.log
 *.pb
