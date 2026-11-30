@@ -1,0 +1,387 @@
+(kicad_symbol_lib
+	(version 20251024)
+	(generator "pcie_hw_accelerator/gen_hyperram.py")
+	(generator_version "10.0")
+	(symbol "HyperRAM_S80KS5122"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "S80KS5122"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pcie_local:HyperRAM_S80KS5122_BGA-24"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/10/49/infineon-s80ks5122-1.8-v-512-mbit-hyperbus-interface-hyperram-self-refresh-dram-datasheet-en.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "CAD_Status" "PROVISIONAL - datasheet-derived, verify against exact ordered part"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_1_1"
+			(unit_name "Data")
+			(rectangle
+				(start -12.7 -7.62)
+				(end 12.7 7.62)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin bidirectional line
+				(at -16.51 3.81 0)
+				(length 3.81)
+				(name "DQ0"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -16.51 1.27 0)
+				(length 3.81)
+				(name "DQ1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -16.51 -1.27 0)
+				(length 3.81)
+				(name "DQ2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -16.51 -3.81 0)
+				(length 3.81)
+				(name "DQ3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 16.51 3.81 180)
+				(length 3.81)
+				(name "DQ4"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 16.51 1.27 180)
+				(length 3.81)
+				(name "DQ5"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 16.51 -1.27 180)
+				(length 3.81)
+				(name "DQ6"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 16.51 -3.81 180)
+				(length 3.81)
+				(name "DQ7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_2_1"
+			(unit_name "Control")
+			(rectangle
+				(start -12.7 -6.35)
+				(end 12.7 6.35)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin input line
+				(at -16.51 2.54 0)
+				(length 3.81)
+				(name "CK"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at -16.51 0 0)
+				(length 3.81)
+				(name "CK_n"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at -16.51 -2.54 0)
+				(length 3.81)
+				(name "CS_n"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 16.51 2.54 180)
+				(length 3.81)
+				(name "RESET_n"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 16.51 0 180)
+				(length 3.81)
+				(name "RWDS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_3_1"
+			(unit_name "Power_VCC")
+			(rectangle
+				(start -12.7 -3.81)
+				(end 12.7 3.81)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin power_in line
+				(at -16.51 0 0)
+				(length 3.81)
+				(name "VCC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_4_1"
+			(unit_name "Power_VCCQ")
+			(rectangle
+				(start -12.7 -3.81)
+				(end 12.7 3.81)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin power_in line
+				(at -16.51 0 0)
+				(length 3.81)
+				(name "VCCQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 16.51 0 180)
+				(length 3.81)
+				(name "VCCQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_5_1"
+			(unit_name "Ground_1")
+			(rectangle
+				(start -12.7 -3.81)
+				(end 12.7 3.81)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin power_in line
+				(at -16.51 0 0)
+				(length 3.81)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_6_1"
+			(unit_name "Ground_2")
+			(rectangle
+				(start -12.7 -3.81)
+				(end 12.7 3.81)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin power_in line
+				(at -16.51 0 0)
+				(length 3.81)
+				(name "VSSQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 16.51 0 180)
+				(length 3.81)
+				(name "VSSQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "HyperRAM_S80KS5122_7_1"
+			(unit_name "NoConnect")
+			(rectangle
+				(start -12.7 -6.35)
+				(end 12.7 6.35)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(pin no_connect line
+				(at -16.51 2.54 0)
+				(length 3.81)
+				(name "RFU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -16.51 0 0)
+				(length 3.81)
+				(name "RFU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -16.51 -2.54 0)
+				(length 3.81)
+				(name "RFU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at 16.51 2.54 180)
+				(length 3.81)
+				(name "RFU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at 16.51 0 180)
+				(length 3.81)
+				(name "RFU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+	)
+)

@@ -17,7 +17,8 @@ datasheet before use.
 | XCSU65P-1CMVB529E | Component Search Engine | Not found as a verified exact part in this pass |
 | ISSI IS43LQ16256A-062BLI (x16 LPDDR4) | Component Search Engine | Listings exist for x16 ISSI LPDDR4 parts; treated as leads only |
 | ISSI IS43QR16256B-083RBLI (x16 DDR4) | DigiKey EDA/CAD Models | An EDA/CAD Models link is present for the industrial part (SPEC §1.19.2) |
-| Infineon S80KS5122 (HyperRAM) | DigiKey / manufacturer | Not checked in this pass |
+| Infineon S80KS5122 (HyperRAM) | DigiKey EDA/CAD Models | **EDA/CAD Models link is present** on the DigiKey product page (448-S80KS5122GABHI020-ND). Likely delivers an Ultra Librarian or SnapMagic model in KiCad format. Not yet downloaded or verified |
+| Infineon S80KS5122 (HyperRAM) | Infineon | Datasheet (Rev. C, 2025-06-13) with full 24-ball FBGA ballout (Figure 33). Project-local symbol/footprint generated from the datasheet ballout (Rev. C) and validated against the stock KiCad BGA-24 land pattern. Verilog and IBIS simulation models available from Infineon's gated download portal |
 
 ## Conclusions
 

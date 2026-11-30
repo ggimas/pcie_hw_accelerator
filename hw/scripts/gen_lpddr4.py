@@ -240,7 +240,7 @@ def main() -> None:
         raise SystemExit(f"land pattern does not match ball map: missing={missing} extra={extra}")
 
     with (args.libdir / "data" / "lpddr4_x16_ballout.csv").open("w", newline="") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["ball", "signal"])
         w.writerows(balls.items())
 
