@@ -1,6 +1,6 @@
 // tb_hyperram_ctrl.v
 // ---------------------------------------------------------------------------
-// Testbench for hyperram_ctrl (single read/write smoke test).
+// Testbench for hyperram_ctrl (single + burst read/write smoke test).
 // ---------------------------------------------------------------------------
 `timescale 1ns / 1ps
 
@@ -12,13 +12,14 @@ module tb_hyperram_ctrl;
     reg         we      = 0;
     reg  [23:0] addr    = 0;
     reg  [15:0] wdata   = 0;
+    reg         wdata_valid = 0;
 
     wire [15:0] rdata;
     wire        rvalid;
     wire        busy;
     wire        done;
+    wire [3:0]  burst_cnt;
 
-    // HyperRAM physical pins (simulated with a simple memory model).
     wire        hr_cs_n;
     wire        hr_ck;
     wire        hr_ck_n;
@@ -26,16 +27,17 @@ module tb_hyperram_ctrl;
     wire [7:0]  hr_dq;
     wire        hr_rwds;
 
-    // Simple HyperRAM memory model: 256 x 16-bit.
-    reg [15:0] mem [0:255];
-    reg [7:0]  dq_drv;
-    reg        rwds_drv;
-    reg        dq_oe, rwds_oe;
+    // Minimal memory model: drives hr_rwds high during CA (refresh pending
+    // test) and provides read data.  In a real testbench this would model
+    // the full HyperRAM protocol.
+    reg [7:0] mem_dq;
+    reg       mem_rwds;
+    reg       mem_oe;
 
-    assign hr_dq   = dq_oe   ? dq_drv   : 8'bz;
-    assign hr_rwds = rwds_oe ? rwds_drv : 1'bz;
+    assign hr_dq   = mem_oe ? mem_dq   : 8'bz;
+    assign hr_rwds = mem_oe ? mem_rwds : 1'bz;
 
-    hyperram_ctrl #(.INIT_LATENCY(4)) dut (
+    hyperram_ctrl #(.INIT_LATENCY(4), .BURST_LEN(2)) dut (
         .sys_clk    (sys_clk),
         .rst_n      (rst_n),
         .hr_cs_n    (hr_cs_n),
@@ -48,45 +50,45 @@ module tb_hyperram_ctrl;
         .we         (we),
         .addr       (addr),
         .wdata      (wdata),
+        .wdata_valid(wdata_valid),
         .rdata      (rdata),
         .rvalid     (rvalid),
         .busy       (busy),
-        .done       (done)
+        .done       (done),
+        .burst_cnt  (burst_cnt)
     );
 
-    // Clock: 100 MHz.
     always #5 sys_clk = ~sys_clk;
 
-    // Simple memory model: on read, drive hr_dq with stored data after latency.
-    // This is a minimal stub; a full model would handle CA phase, RWDS, etc.
-    integer i;
-    initial begin
-        for (i = 0; i < 256; i = i + 1) mem[i] = 16'h0000;
-        mem[0] = 16'hABCD;
-        mem[1] = 16'h1234;
-    end
-
-    // Reset and stimulus.
     initial begin
         rst_n = 0;
+        mem_oe = 1;       // drive RWDS
+        mem_rwds = 0;     // no refresh pending
+        mem_dq = 8'h00;
         #20;
         rst_n = 1;
         #20;
 
-        // Write 0x5678 to address 0x000002 (word 1).
+        // --- Write burst (2 words) to address 0x000000 ---
+        $display("[%0t] Starting WRITE burst", $time);
         @(posedge sys_clk);
         req   <= 1;
         we    <= 1;
-        addr  <= 24'h000002;
-        wdata <= 16'h5678;
+        addr  <= 24'h000000;
+        wdata <= 16'hABCD;
         @(posedge sys_clk);
         req   <= 0;
+        wdata_valid <= 1;
         wait (done);
-        $display("WRITE done at %0t", $time);
+        $display("[%0t] WRITE burst done", $time);
+        wdata_valid <= 0;
 
-        #20;
+        #30;
 
-        // Read from address 0x000000 (word 0).
+        // --- Read burst (2 words) from address 0x000000 ---
+        $display("[%0t] Starting READ burst", $time);
+        mem_dq   = 8'h12;
+        mem_rwds = 1'b1;
         @(posedge sys_clk);
         req  <= 1;
         we   <= 0;
@@ -94,9 +96,9 @@ module tb_hyperram_ctrl;
         @(posedge sys_clk);
         req  <= 0;
         wait (done);
-        $display("READ done at %0t, rdata=%h rvalid=%b", $time, rdata, rvalid);
+        $display("[%0t] READ burst done, rdata=%h rvalid=%b", $time, rdata, rvalid);
 
-        #50;
+        #30;
         $display("TEST COMPLETE");
         $finish;
     end
