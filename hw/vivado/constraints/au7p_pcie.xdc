@@ -8,6 +8,8 @@
 # GTH transceiver and refclk pins to be assigned (they are dedicated pins that
 # cannot be auto-placed without constraints).  Synthesis passes cleanly; routing
 # fails until I/O planning is complete.  This is expected at the skeleton stage.
+#
+# Full I/O plan: docs/IO_PLANNING.md
 # ---------------------------------------------------------------------------
 
 # PCIe 100 MHz reference clock (differential) from the M.2 edge connector.
