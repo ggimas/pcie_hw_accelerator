@@ -36,9 +36,9 @@ opened in the GUI with `vivado ~/vivado_projects/au7p_pcie/au7p_pcie.xpr`.
 
 1. Run Vivado I/O planning / pin assignment for the M.2 edge connector and
    the HyperRAM sites; fill in `constraints/au7p_pcie.xdc`.
-2. Instantiate the PCIe Gen3 x4 endpoint IP (`xilinx.com:ip:pcie4_uscale_plus`
-   or `pcie4ce_uscale_plus`) via the IP wizard or `create_ip` in Tcl, with
-   the BAR/MSI/MSI-X configuration frozen.
+2. ~~Instantiate the PCIe Gen3 x4 endpoint IP~~ — DONE: `pcie4c_uscale_plus`
+   (Gen3, x4, endpoint, BAR0 256 KB, MSI 4 vectors) is instantiated in
+   `src/au7p_pcie_top.v` and synthesises cleanly.
 3. Add the HyperRAM controller RTL (or MIG for the v1.5 DDR4 variant).
 4. Synthesise and check timing; resolve any licence-gated features (none
    expected on BASIC for this flow).

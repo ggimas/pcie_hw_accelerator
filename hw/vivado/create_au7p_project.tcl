@@ -35,6 +35,25 @@ create_project $proj_name $proj_dir -part $part -force
 add_files -fileset sources_1 [file join $src_dir "au7p_pcie_top.v"]
 set_property top $top [get_filesets sources_1]
 
+# PCIe Gen3 x4 endpoint IP (pcie4c_uscale_plus, the only PCIe IP
+# available for AU7P in Vivado 2026.2).
+create_ip -name pcie4c_uscale_plus -vendor xilinx.com -library ip -version 1.0 \
+    -module_name pcie4c_0
+set ip [get_ips pcie4c_0]
+set_property CONFIG.PL_LINK_CAP_MAX_LINK_SPEED {8.0_GT/s}  $ip
+set_property CONFIG.PL_LINK_CAP_MAX_LINK_WIDTH {X4}         $ip
+set_property CONFIG.mode_selection {Advanced}                $ip
+set_property CONFIG.pf0_bar0_enabled {true}                 $ip
+set_property CONFIG.pf0_bar0_64bit {true}                   $ip
+set_property CONFIG.pf0_bar0_prefetchable {true}            $ip
+set_property CONFIG.pf0_bar0_type {Memory}                  $ip
+set_property CONFIG.pf0_bar0_scale {Kilobytes}             $ip
+set_property CONFIG.pf0_bar0_size {256}                     $ip
+set_property CONFIG.pf0_msi_enabled {true}                  $ip
+set_property CONFIG.PF0_MSI_CAP_MULTIMSGCAP {4_vectors}     $ip
+set_property CONFIG.pf0_msix_enabled {false}                $ip
+generate_target all [get_files pcie4c_0.xci]
+
 # Constraints (placeholders; filled in during I/O planning).
 add_files -fileset constrs_1 [file join $xdc_dir "au7p_pcie.xdc"]
 
