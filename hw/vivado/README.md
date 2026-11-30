@@ -34,14 +34,15 @@ opened in the GUI with `vivado ~/vivado_projects/au7p_pcie/au7p_pcie.xpr`.
 
 ## Next steps (not yet done)
 
-1. **I/O planning** — document complete (`docs/IO_PLANNING.md`): M.2 edge
-   pin mapping, I/O bank plan, HyperRAM interface requirements, and the list
-   of blockers.  Actual FPGA ball assignment is blocked on PCB routing.
-2. **HyperRAM controller** — DONE: skeleton in `src/hyperram_ctrl.v` with
-   single 16-bit read/write, configurable initial latency, and a testbench
-   (`tb/tb_hyperram_ctrl.v`) that compiles and runs.  Needs: burst mode,
-   full DDR (both edges), RWDS-driven refresh latency, and IDDR/ODDR
-   primitives for production timing.
+1. **I/O planning** — DONE: `docs/IO_PLANNING.md` documents the M.2 edge
+   pin mapping, I/O bank plan, and blockers.  Vivado `place_ports` has
+   auto-assigned all user I/O to banks 84/85/65 (assignments in
+   `constraints/au7p_pcie.xdc`).  Remaining: assign sys_clk_p/n (refclk) to
+   M.2 edge pins, then run implementation + timing closure.
+2. **HyperRAM controller** — DONE: `src/hyperram_ctrl.v` with single/burst
+   16-bit read/write, configurable initial latency, RWDS-driven refresh, and
+   a testbench (`tb/tb_hyperram_ctrl.v`) that compiles and runs.  Needs:
+   full DDR (IDDR/ODDR), production timing.
 3. **v2 still gated** — AMD CMVB529 per-pin file, Vivado XCSU65P/CMVB529
    part support, exact OPN, FAE bitstream access.
 

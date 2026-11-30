@@ -150,7 +150,64 @@ template includes:
 - IOSTANDARD assignments (LVCMOS18 for HP, LVCMOS33 for HD)
 - Notes on which constraints are mandatory vs. optional
 
-## 6. What is needed to complete I/O planning
+## 7. Auto-placed pin assignments (Vivado place_ports)
+
+On 2026-11-30, Vivado's `place_ports` was run on the AU7P synthesized design.
+All user I/O was auto-placed into the designated banks.  These assignments are
+in `hw/vivado/constraints/au7p_pcie.xdc`.
+
+### HyperRAM 0 (bank 84, LVCMOS33)
+
+| Port | Pin |
+|---|---|
+| hr0_ck | V6 |
+| hr0_ck_n | W6 |
+| hr0_cs_n | V7 |
+| hr0_dq[0] | U9 |
+| hr0_dq[1] | U8 |
+| hr0_dq[2] | U10 |
+| hr0_dq[3] | V10 |
+| hr0_dq[4] | V9 |
+| hr0_dq[5] | W9 |
+| hr0_dq[6] | W8 |
+| hr0_dq[7] | Y8 |
+| hr0_reset_n | W7 |
+| hr0_rwds | Y6 |
+
+### HyperRAM 1 (bank 85, LVCMOS33)
+
+| Port | Pin |
+|---|---|
+| hr1_ck | T15 |
+| hr1_ck_n | U15 |
+| hr1_cs_n | U14 |
+| hr1_dq[0] | U12 |
+| hr1_dq[1] | U13 |
+| hr1_dq[2] | V11 |
+| hr1_dq[3] | W11 |
+| hr1_dq[4] | V12 |
+| hr1_dq[5] | W12 |
+| hr1_dq[6] | V14 |
+| hr1_dq[7] | W14 |
+| hr1_reset_n | V15 |
+| hr1_rwds | W13 |
+
+### PCIe control (bank 65, LVCMOS18)
+
+| Port | Pin |
+|---|---|
+| perst_n | G19 |
+| status_led | F20 |
+
+### Still TBD
+
+- `sys_clk_p/n` (100 MHz refclk): package pins depend on board routing to the
+  M.2 edge connector.  Assign manually after routing.
+- PCIe GTH lanes: handled by the pcie4c_0 IP (dedicated pins, no manual
+  assignment needed).
+- QSPI flash and JTAG: not yet assigned (bank 86 reserved).
+
+### Still to do (blocks implementation)
 
 1. **PCB routing** — the board must be routed (or at least the critical nets
    assigned to FPGA balls) before pin assignments can be frozen.
