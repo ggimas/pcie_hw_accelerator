@@ -46,22 +46,15 @@ module au7p_pcie_top (
     output wire        status_led
 );
 
-    // Single-ended 100 MHz reference clock.
-    wire sys_clk_raw;
+    // Single-ended 100 MHz reference clock (IP buffers internally).
+    wire sys_clk;
     IBUFDS #(
         .DIFF_TERM  ("FALSE"),
         .IOSTANDARD ("DEFAULT")
     ) u_ibufds_refclk (
         .I  (sys_clk_p),
         .IB (sys_clk_n),
-        .O  (sys_clk_raw)
-    );
-
-    // Global clock buffer.
-    wire sys_clk;
-    BUFG u_bufg_refclk (
-        .I (sys_clk_raw),
-        .O (sys_clk)
+        .O  (sys_clk)
     );
 
     // PCIe hard block (Gen3 x4 endpoint).

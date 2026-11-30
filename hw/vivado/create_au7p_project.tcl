@@ -57,7 +57,7 @@ set_property CONFIG.pf0_bar0_scale {Kilobytes}             $ip
 set_property CONFIG.pf0_bar0_size {256}                     $ip
 set_property CONFIG.pf0_msi_enabled {true}                  $ip
 set_property CONFIG.PF0_MSI_CAP_MULTIMSGCAP {4_vectors}     $ip
-set_property CONFIG.pf0_msix_enabled {false}                $ip
+set_property CONFIG.ext_sys_clk_bufg {true} $ip
 generate_target all [get_files pcie4c_0.xci]
 
 # Constraints (placeholders; filled in during I/O planning).

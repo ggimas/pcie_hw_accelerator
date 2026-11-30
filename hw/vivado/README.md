@@ -37,8 +37,10 @@ opened in the GUI with `vivado ~/vivado_projects/au7p_pcie/au7p_pcie.xpr`.
 1. **I/O planning** — DONE: `docs/IO_PLANNING.md` documents the M.2 edge
    pin mapping, I/O bank plan, and blockers.  Vivado `place_ports` has
    auto-assigned all user I/O to banks 84/85/65 (assignments in
-   `constraints/au7p_pcie.xdc`).  Remaining: assign sys_clk_p/n (refclk) to
-   M.2 edge pins, then run implementation + timing closure.
+   `constraints/au7p_pcie.xdc`).  Implementation (place & route) now
+   succeeds (route_design Complete!, 100%) with ext_sys_clk_bufg=true.
+   Timing met: WNS=6.769 ns, "All user specified timing constraints are met."
+   Remaining: assign sys_clk_p/n (refclk) to M.2 edge pins for production.
 2. **HyperRAM controller** — DONE: `src/hyperram_ctrl.v` with single/burst
    16-bit read/write, configurable initial latency, RWDS-driven refresh,
    IDDR/ODDR skeleton (`USE_IDDR_ODDR`) verified to synthesize for AU7P, and
