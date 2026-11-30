@@ -1,0 +1,5 @@
+(version 1)
+(rule "M.2 edge fingers"
+	(condition "A.Reference == 'J1' && B.Reference == 'J1'")
+	(constraint clearance (min 0.15mm))
+)

@@ -188,6 +188,56 @@ V1 = {
     ],
 }
 
+V1_5 = {
+    "project": "v1_5_ddr4",
+    "stem": "pcie_snn_v1_5",
+    "board": "pcie_snn_v1_5.kicad_pcb",
+    "schematic": "pcie_snn_v1_5.kicad_sch",
+    "title": "PCIe SNN accelerator v1.5 - AU7P SBVC484 + x16 DDR4 (interim fallback)",
+    "classes": [
+        netclass("Default", clearance=0.2, track=0.2),
+        PCIe_85R,
+        PCIe_CLK_100R,
+        netclass("DDR4_50R", clearance=0.2, track=0.2, priority=1,
+                 color="rgb(255, 255, 0)"),
+        POWER,
+    ],
+    "patterns": [
+        ("PCIe_Gen3_85R", "*/PE*"),
+        ("PCIe_REFCLK_100R", "*/REFCLK*"),
+        ("DDR4_50R", "*/DDR*"),
+        ("Power", "+3V3*"),
+        ("Power", "VCC*"),
+        ("Power", "VCCO*"),
+        ("Power", "VPP*"),
+    ],
+    "dru": [
+        (
+            "M.2 edge fingers",
+            "A.Reference == 'J1' && B.Reference == 'J1'",
+            "(constraint clearance (min 0.15mm))",
+        ),
+    ],
+    "blocks": [
+        ("1  Host PC - OS, Python driver, NVMe checkpoint storage", 20.0, 30.0, 150.0, 16.0),
+        ("2  M.2 2280 M-key edge, PCIe Gen3 x4  (J1)", 20.0, 52.0, 150.0, 16.0),
+        ("3  XCAU7P-SBVC484: PCIE4CE + XDMA, tile loader, neuron + STDP", 20.0, 74.0, 150.0, 16.0),
+        ("4  U2: x16 DDR4 96-ball FBGA (9x13 mm) - interim fallback", 20.0, 96.0, 150.0, 16.0),
+        ("5  3V3 + 1.2V VDD/VDDQ + 2.5V VPP regulators", 20.0, 118.0, 150.0, 16.0),
+        ("6  QSPI configuration flash + JTAG/TAP", 20.0, 140.0, 150.0, 16.0),
+    ],
+    "gating": [
+        "Before schematic capture:",
+        "- freeze the exact DDR4 part (ISSI/Alliance/Micron candidate in SPEC 1.16);",
+        "- verify DS931 rate limit for the chosen speed grade;",
+        "- confirm VPP 2.5V rail and MIG pinout;",
+        "- finish Vivado I/O planning.",
+        "",
+        "This sheet is a cover sheet only: no symbols, no nets, no ERC.",
+    ],
+}
+
+
 V2 = {
     "project": "v2_su65p",
     "stem": "pcie_snn_v2",
@@ -487,7 +537,7 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="validate with kicad-cli")
     args = ap.parse_args()
 
-    for spec in (V1, V2):
+    for spec in (V1, V1_5, V2):
         d = PROJECT / spec["project"]
         write_if_changed(d / f"{spec['stem']}.kicad_pro", project_json(spec))
         write_if_changed(d / f"{spec['stem']}.kicad_dru", projects_dru(spec))
