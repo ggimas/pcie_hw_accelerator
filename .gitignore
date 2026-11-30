@@ -29,8 +29,8 @@ hw/lib/pcie_local.pretty/XCAU7P_SBVC484.kicad_mod
 hw/lib/pcie_local.kicad_symdir/XCAU7P_SBVC484.kicad_sym
 hw/lib/data/au7p_sbvc484_pin_report.json
 
-# Xilinx/Vivado licence files (personal, host-locked)
-*.lic
+# Downloaded ECAD models (verify and regenerate locally; do not commit)
+*.zip
 
 # FreeRouting generated files
 *.dsn
