@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "pcie_local")(type "KiCad")(uri "${KIPRJMOD}/../../lib/pcie_local.pretty")(options "")(descr "Project-local provisional footprints - verify before use"))
+)

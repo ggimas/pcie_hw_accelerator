@@ -19,3 +19,15 @@ __pycache__/
 
 # Locally saved design-exploration source; URL is recorded in SPEC.md
 pcie gen 3 phy mouser - Google Search.pdf
+
+# KiCad local state
+*.kicad_prl
+
+# Vendor-derived AMD pinout data (regenerate with hw/scripts/gen_au7p.py)
+hw/vendor/
+hw/lib/pcie_local.pretty/XCAU7P_SBVC484.kicad_mod
+hw/lib/pcie_local.kicad_symdir/XCAU7P_SBVC484.kicad_sym
+hw/lib/data/au7p_sbvc484_pin_report.json
+
+# Python bytecode in hw/scripts
+hw/scripts/__pycache__/

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "pcie_local")(type "KiCad")(uri "${KIPRJMOD}/../../lib/pcie_local.kicad_symdir")(options "")(descr "Project-local provisional symbols - verify before use"))
+)
