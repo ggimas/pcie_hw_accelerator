@@ -1,212 +1,845 @@
 (kicad_sch
 	(version 20260306)
-	(generator "pcie_hw_accelerator/gen_projects.py")
+	(generator "gen_v1_schematic.py")
 	(generator_version "10.0")
-	(uuid "88c7d758-b69b-54a6-a48e-649fa6599c9c")
+	(uuid "cc72ecca-7082-5c2f-86e1-f9a9d91e75a3")
 	(paper "A3")
 	(title_block
-		(title "PCIe SNN accelerator v1 - AU7P SBVC484 + 2x HyperRAM")
-		(date "2026-11-30")
+		(title "PCIe SNN accelerator v1 - AU7P + 2x HyperRAM (schematic skeleton)")
+		(date "2026-12-01")
 		(rev "0.1")
 		(comment 1 "PROVISIONAL - NOT FOR FABRICATION")
-		(comment 2 "Cover sheet only - no symbols, no nets. See SPEC.md 1.19.")
+		(comment 2 "HyperRAM symbols placed with net labels. FPGA symbol (484 balls) not instantiated - wire in KiCad GUI.")
 	)
-	(lib_symbols)
-	(text "PCIe SNN accelerator v1 - AU7P SBVC484 + 2x HyperRAM"
-		(exclude_from_sim no)
-		(at 20 12 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-				(bold yes)
+	(lib_symbols
+	(symbol "HyperRAM_S80KS5122"
+			(pin_names (offset 1.016))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
 			)
-			(justify left bottom)
+			(property "Value" "S80KS5122"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "pcie_local:HyperRAM_S80KS5122_BGA-24"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/10/49/infineon-s80ks5122-1.8-v-512-mbit-hyperbus-interface-hyperram-self-refresh-dram-datasheet-en.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "CAD_Status" "PROVISIONAL - datasheet-derived, verify against exact ordered part"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_1_1"
+				(unit_name "Data")
+				(rectangle
+					(start -12.7 -7.62)
+					(end 12.7 7.62)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin bidirectional line
+					(at -16.51 3.81 0)
+					(length 3.81)
+					(name "DQ0"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "D3"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at -16.51 1.27 0)
+					(length 3.81)
+					(name "DQ1"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "D2"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at -16.51 -1.27 0)
+					(length 3.81)
+					(name "DQ2"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "C4"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at -16.51 -3.81 0)
+					(length 3.81)
+					(name "DQ3"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "D4"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 3.81 180)
+					(length 3.81)
+					(name "DQ4"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "D5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 1.27 180)
+					(length 3.81)
+					(name "DQ5"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "E4"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -1.27 180)
+					(length 3.81)
+					(name "DQ6"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "E2"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -3.81 180)
+					(length 3.81)
+					(name "DQ7"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "E1"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_2_1"
+				(unit_name "Control")
+				(rectangle
+					(start -12.7 -6.35)
+					(end 12.7 6.35)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin input line
+					(at -16.51 2.54 0)
+					(length 3.81)
+					(name "CK"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "B2"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin input line
+					(at -16.51 0 0)
+					(length 3.81)
+					(name "CK_n"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "B1"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin input line
+					(at -16.51 -2.54 0)
+					(length 3.81)
+					(name "CS_n"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "A3"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin input line
+					(at 16.51 2.54 180)
+					(length 3.81)
+					(name "RESET_n"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "A4"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 0 180)
+					(length 3.81)
+					(name "RWDS"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "C3"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_3_1"
+				(unit_name "Power_VCC")
+				(rectangle
+					(start -12.7 -3.81)
+					(end 12.7 3.81)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin power_in line
+					(at -16.51 0 0)
+					(length 3.81)
+					(name "VCC"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "B4"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_4_1"
+				(unit_name "Power_VCCQ")
+				(rectangle
+					(start -12.7 -3.81)
+					(end 12.7 3.81)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin power_in line
+					(at -16.51 0 0)
+					(length 3.81)
+					(name "VCCQ"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "D1"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin power_in line
+					(at 16.51 0 180)
+					(length 3.81)
+					(name "VCCQ"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "E3"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_5_1"
+				(unit_name "Ground_1")
+				(rectangle
+					(start -12.7 -3.81)
+					(end 12.7 3.81)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin power_in line
+					(at -16.51 0 0)
+					(length 3.81)
+					(name "VSS"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "B3"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_6_1"
+				(unit_name "Ground_2")
+				(rectangle
+					(start -12.7 -3.81)
+					(end 12.7 3.81)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin power_in line
+					(at -16.51 0 0)
+					(length 3.81)
+					(name "VSSQ"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "C1"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin power_in line
+					(at 16.51 0 180)
+					(length 3.81)
+					(name "VSSQ"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "E5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+			(symbol "HyperRAM_S80KS5122_7_1"
+				(unit_name "NoConnect")
+				(rectangle
+					(start -12.7 -6.35)
+					(end 12.7 6.35)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin no_connect line
+					(at -16.51 2.54 0)
+					(length 3.81)
+					(name "RFU"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "A2"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin no_connect line
+					(at -16.51 0 0)
+					(length 3.81)
+					(name "RFU"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "A5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin no_connect line
+					(at -16.51 -2.54 0)
+					(length 3.81)
+					(name "RFU"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "B5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin no_connect line
+					(at 16.51 2.54 180)
+					(length 3.81)
+					(name "RFU"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "C2"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin no_connect line
+					(at 16.51 0 180)
+					(length 3.81)
+					(name "RFU"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "C5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
 		)
-		(uuid "87e8863f-d6cb-52db-bc37-248c82f63a46")
 	)
-	(text "Block diagram (data flow, top to bottom)"
+	(symbol
+		(lib_id "pcie_local:HyperRAM_S80KS5122")
+		(at 50 50 0)
+		(unit 1)
 		(exclude_from_sim no)
-		(at 20 24 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6833e84b-420c-4dd7-9430-4d9db09205ef")
+		(property "Reference" "U2"
+			(at 50 30 0)
+			(effects (font (size 1.27 1.27)))
 		)
-		(uuid "a082410b-fc5c-58f5-9961-463a41652fcb")
+		(property "Value" "S80KS5122GABHI020"
+			(at 50 32 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "pcie_local:HyperRAM_S80KS5122_BGA-24"
+			(at 50 50 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
 	)
-	(text_box "1  Host PC - OS, Python driver, NVMe checkpoint storage"
+	(symbol
+		(lib_id "pcie_local:HyperRAM_S80KS5122")
+		(at 120 50 0)
+		(unit 1)
 		(exclude_from_sim no)
-		(at 20 30 0)
-		(size 150 16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "63d7cd6f-44cc-49a0-879b-77b98bb0a71d")
+		(property "Reference" "U3"
+			(at 120 30 0)
+			(effects (font (size 1.27 1.27)))
 		)
-		(fill
-			(type none)
+		(property "Value" "S80KS5122GABHI020"
+			(at 120 32 0)
+			(effects (font (size 1.27 1.27)))
 		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
+		(property "Footprint" "pcie_local:HyperRAM_S80KS5122_BGA-24"
+			(at 120 50 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
 		)
-		(uuid "c1db1577-f5ac-55bc-ba74-54fc1d15cb3a")
 	)
-	(text_box "2  M.2 2280 M-key edge, PCIe Gen3 x4  (J1)"
-		(exclude_from_sim no)
-		(at 20 52 0)
-		(size 150 16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "34c56431-be99-5530-bee9-44005b4bf9c6")
+	(label "HR0_RFU1"
+		(at 30 48 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "1b85ff21-fa55-4491-a96b-61f454b0919c")
 	)
-	(text_box "3  XCAU7P-SBVC484: PCIE4CE + XDMA, tile loader, neuron + STDP"
-		(exclude_from_sim no)
-		(at 20 74 0)
-		(size 150 16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "4fd4d164-d1c6-5786-818f-93432f436094")
+	(label "HR0_CS_N"
+		(at 30 50.54 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "a711544f-3446-4d9c-b954-fa2d7bf43d6e")
 	)
-	(text_box "4  2x HyperRAM 512 Mb (U2/U3) - external weight storage"
-		(exclude_from_sim no)
-		(at 20 96 0)
-		(size 150 16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "349c8494-3c6e-5d87-b215-8dcae04e9f79")
+	(label "HR0_RESET_N"
+		(at 30 53.08 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "7e961262-21bf-44bb-ab19-c4f86aec23f6")
 	)
-	(text_box "5  3V3 from the edge, local VCCINT/VCCAUX/VCCBRAM/VCCO regulators"
-		(exclude_from_sim no)
-		(at 20 118 0)
-		(size 150 16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "4bb21c0d-3ef0-5bcf-ad7a-d44393c35382")
+	(label "HR0_RFU2"
+		(at 30 55.62 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "ae7674ea-f131-4e8a-a1cb-513ad0b8ff0f")
 	)
-	(text_box "6  QSPI configuration flash + JTAG/TAP"
-		(exclude_from_sim no)
-		(at 20 140 0)
-		(size 150 16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "ce93e6b6-ed9f-50e5-8a24-db6563a35b34")
+	(label "HR0_CK_N"
+		(at 30 58.16 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "c57350d4-514f-4a34-9368-43d952ee8bdc")
 	)
-	(text "Gating"
-		(exclude_from_sim no)
-		(at 185 26 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "13e80abb-496c-525e-a8cd-0efb9b903285")
+	(label "HR0_CK"
+		(at 30 60.699999999999996 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "aff55eea-9a4c-4179-bcfc-7caff2d32fa7")
 	)
-	(text_box "Before schematic capture:\n- freeze the exact OPN, speed grade and temperature range;\n- finish Vivado I/O planning and export the pin constraints;\n- choose the HyperRAM part and check its ballout;\n- confirm the 3V3 edge budget against the carrier.\n\nThis sheet is a cover sheet only: no symbols, no nets, no ERC.\nThe floorplan lives in pcie_snn_v1.kicad_pcb."
-		(exclude_from_sim no)
-		(at 185 30 0)
-		(size 120 70)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "55be99b4-fac7-5e3e-9ada-300309130e51")
+	(label "GND"
+		(at 30 63.239999999999995 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "3618d569-a526-42ec-92e6-0da77ec50094")
 	)
-	(text_box "PROVISIONAL - NOT FOR FABRICATION\nGenerated by hw/scripts/gen_projects.py. Mechanical floorplan: pcie_snn_v1.kicad_pcb. Build matrix: hw/project/BUILD_MATRIX.md."
-		(exclude_from_sim no)
-		(at 20 175 0)
-		(size 285 22)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "a1cbe86e-c7fe-5249-acb5-4dfd7fdadd48")
+	(label "VCC_1V8"
+		(at 30 65.78 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "3a05d34a-8880-4bf5-8a28-6f00b73408e4")
+	)
+	(label "HR0_RFU3"
+		(at 30 68.32000000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "5c86ab20-e4c1-463a-968c-68e03e03f87e")
+	)
+	(label "GND"
+		(at 30 70.86000000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "6ec4124c-2c3f-457e-87e2-c0a94cc5f36b")
+	)
+	(label "HR0_RFU4"
+		(at 30 73.40000000000002 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "f882b623-256e-487e-add2-67f142df4cde")
+	)
+	(label "HR0_RWDS"
+		(at 30 75.94000000000003 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "a63e13e7-1300-4a00-b508-bb6911248bfe")
+	)
+	(label "HR0_DQ2"
+		(at 30 78.48000000000003 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "669dd08b-22f3-4a0e-aa43-cc1bc8ca1ff1")
+	)
+	(label "HR0_RFU5"
+		(at 30 81.02000000000004 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "a8c38a4c-2e43-4142-9ec6-7452db0bfc28")
+	)
+	(label "VCC_1V8"
+		(at 30 83.56000000000004 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "94825036-9ab5-498c-8911-43f1d4818ab3")
+	)
+	(label "HR0_DQ1"
+		(at 30 86.10000000000005 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "2c489356-8020-4200-a44f-fd65fe7d88a6")
+	)
+	(label "HR0_DQ0"
+		(at 30 88.64000000000006 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "47ff0712-d4ef-4ac1-bf70-bc3ca681fafb")
+	)
+	(label "HR0_DQ3"
+		(at 30 91.18000000000006 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "1d6c9b95-784b-4534-b0a4-77187c631cd2")
+	)
+	(label "HR0_DQ4"
+		(at 30 93.72000000000007 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "b54bcd42-01f7-4501-aa03-844c18c529a2")
+	)
+	(label "HR0_DQ7"
+		(at 30 96.26000000000008 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "e5e11a76-17ec-48a7-b120-5fc2b36ebea3")
+	)
+	(label "HR0_DQ6"
+		(at 30 98.80000000000008 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "a64d5956-d629-4c04-ba30-f64e6825209f")
+	)
+	(label "VCC_1V8"
+		(at 30 101.34000000000009 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "7a504414-a2f7-4be5-8b13-8493a9566c30")
+	)
+	(label "HR0_DQ5"
+		(at 30 103.8800000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "3c1334eb-70e6-4ddd-ad9b-accac72e8a49")
+	)
+	(label "GND"
+		(at 30 106.4200000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "40341aa9-8477-456d-bb64-05b04a63b8af")
+	)
+	(label "HR1_RFU1"
+		(at 100 48 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "3df50c9f-5370-40c1-bdd3-0372e480e3ce")
+	)
+	(label "HR1_CS_N"
+		(at 100 50.54 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "6bc3c638-d7e7-46f8-98c5-687ad9692446")
+	)
+	(label "HR1_RESET_N"
+		(at 100 53.08 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "6d310cea-108f-49b9-b633-de65e40ea265")
+	)
+	(label "HR1_RFU2"
+		(at 100 55.62 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "524ea996-92ec-45b2-9e1c-987ad26b4dd4")
+	)
+	(label "HR1_CK_N"
+		(at 100 58.16 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "1372d52e-052a-4f5d-8d11-9e607456eee2")
+	)
+	(label "HR1_CK"
+		(at 100 60.699999999999996 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "b84daf6f-9b3d-4adb-bb0b-29b30574c425")
+	)
+	(label "GND"
+		(at 100 63.239999999999995 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "63aaf3da-f01b-413b-bd7a-e3172d3421c6")
+	)
+	(label "VCC_1V8"
+		(at 100 65.78 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "3d861d5c-0c96-4894-91bd-f4c784d723fc")
+	)
+	(label "HR1_RFU3"
+		(at 100 68.32000000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "c37aa80a-982a-453e-9469-8ae79bd5dda4")
+	)
+	(label "GND"
+		(at 100 70.86000000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "7a0a3ce9-5793-4498-b081-4008dc37894d")
+	)
+	(label "HR1_RFU4"
+		(at 100 73.40000000000002 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "271aeecc-26bb-43ce-bf68-fb2d0151fbae")
+	)
+	(label "HR1_RWDS"
+		(at 100 75.94000000000003 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "c341e21d-5c70-4eca-bd13-9cbad906f6dc")
+	)
+	(label "HR1_DQ2"
+		(at 100 78.48000000000003 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "e903c238-cc7e-4218-a749-bcc4dab1f903")
+	)
+	(label "HR1_RFU5"
+		(at 100 81.02000000000004 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "914fe76f-3764-4838-af54-d93772594691")
+	)
+	(label "VCC_1V8"
+		(at 100 83.56000000000004 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "d3bb80b9-0902-44b6-abf2-4b8791209f0d")
+	)
+	(label "HR1_DQ1"
+		(at 100 86.10000000000005 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "e98dd619-326d-4460-9996-0638ce42ecca")
+	)
+	(label "HR1_DQ0"
+		(at 100 88.64000000000006 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "2b6de339-06d5-411b-bf50-a08415673b27")
+	)
+	(label "HR1_DQ3"
+		(at 100 91.18000000000006 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "637f7439-78db-434d-ba33-86c26cac72d3")
+	)
+	(label "HR1_DQ4"
+		(at 100 93.72000000000007 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "7740f487-d0f8-4191-84dd-991b032c7605")
+	)
+	(label "HR1_DQ7"
+		(at 100 96.26000000000008 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "f5becce5-fec9-4b6a-bc67-63d2b29ea778")
+	)
+	(label "HR1_DQ6"
+		(at 100 98.80000000000008 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "2ee175dd-4128-486a-9f46-23ee386f0cdc")
+	)
+	(label "VCC_1V8"
+		(at 100 101.34000000000009 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "e38f3cda-9e73-462f-850f-05b42f77f8da")
+	)
+	(label "HR1_DQ5"
+		(at 100 103.8800000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "e7d6f4c2-b124-4bcc-9890-b75937474693")
+	)
+	(label "GND"
+		(at 100 106.4200000000001 0)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "678c5cfe-98ee-445d-9bc6-18d9eda02796")
+	)
+	(text "FPGA ball assignments (from Vivado place_ports):"
+		(at 180 30 0)
+		(effects (font (size 1.5 1.5) (bold yes)))
+		(uuid "fpga-note-1")
+	)
+	(text "F20 -> STATUS_LED"
+		(at 180 35 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-F20")
+	)
+	(text "G19 -> PERST_N"
+		(at 180 36.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-G19")
+	)
+	(text "T15 -> HR1_CK"
+		(at 180 38.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-T15")
+	)
+	(text "U10 -> HR0_DQ2"
+		(at 180 39.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U10")
+	)
+	(text "U12 -> HR1_DQ0"
+		(at 180 41.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U12")
+	)
+	(text "U13 -> HR1_DQ1"
+		(at 180 42.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U13")
+	)
+	(text "U14 -> HR1_CS_N"
+		(at 180 44.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U14")
+	)
+	(text "U15 -> HR1_CK_N"
+		(at 180 45.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U15")
+	)
+	(text "U8 -> HR0_DQ1"
+		(at 180 47.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U8")
+	)
+	(text "U9 -> HR0_DQ0"
+		(at 180 48.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-U9")
+	)
+	(text "V10 -> HR0_DQ3"
+		(at 180 50.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V10")
+	)
+	(text "V11 -> HR1_DQ2"
+		(at 180 51.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V11")
+	)
+	(text "V12 -> HR1_DQ4"
+		(at 180 53.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V12")
+	)
+	(text "V14 -> HR1_DQ6"
+		(at 180 54.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V14")
+	)
+	(text "V15 -> HR1_RESET_N"
+		(at 180 56.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V15")
+	)
+	(text "V6 -> HR0_CK"
+		(at 180 57.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V6")
+	)
+	(text "V7 -> HR0_CS_N"
+		(at 180 59.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V7")
+	)
+	(text "V9 -> HR0_DQ4"
+		(at 180 60.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-V9")
+	)
+	(text "W11 -> HR1_DQ3"
+		(at 180 62.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W11")
+	)
+	(text "W12 -> HR1_DQ5"
+		(at 180 63.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W12")
+	)
+	(text "W13 -> HR1_RWDS"
+		(at 180 65.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W13")
+	)
+	(text "W14 -> HR1_DQ7"
+		(at 180 66.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W14")
+	)
+	(text "W6 -> HR0_CK_N"
+		(at 180 68.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W6")
+	)
+	(text "W7 -> HR0_RESET_N"
+		(at 180 69.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W7")
+	)
+	(text "W8 -> HR0_DQ6"
+		(at 180 71.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W8")
+	)
+	(text "W9 -> HR0_DQ5"
+		(at 180 72.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-W9")
+	)
+	(text "Y6 -> HR0_RWDS"
+		(at 180 74.0 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-Y6")
+	)
+	(text "Y8 -> HR0_DQ7"
+		(at 180 75.5 0)
+		(effects (font (size 1.0 1.0)))
+		(uuid "fpga-note-Y8")
+	)
+	(text "NOTE: Full schematic wiring (FPGA symbol + M.2 connector + nets)"
+		(at 20 170 0)
+		(effects (font (size 1.27 1.27) (bold yes)))
+		(uuid "note-1")
+	)
+	(text "is best completed in the KiCad GUI.  This file provides the"
+		(at 20 172 0)
+		(effects (font (size 1.27 1.27)))
+		(uuid "note-2")
+	)
+	(text "HyperRAM symbols and net labels as a starting point."
+		(at 20 174 0)
+		(effects (font (size 1.27 1.27)))
+		(uuid "note-3")
 	)
 	(sheet_instances
 		(path "/"
