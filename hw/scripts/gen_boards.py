@@ -407,7 +407,7 @@ def v1_5_ddr4() -> str:
             KICAD_FOOTPRINTS / FBGA96,
             lib_name="Package_BGA",
             reference="U2",
-            value="DDR4_x16_4Gb",
+            value="IS43QR16256B-083RBL",
             at=(0, -44, 0),
         ),
     ]
@@ -422,9 +422,10 @@ def v1_5_ddr4() -> str:
         "   x16 DDR4 (9x13 mm, 0.8 mm pitch).  See SPEC.md 1.16 for bandwidth/BOM.",
         "Mechanical envelope only: no netlist, no routing, no copper pours.",
         "U1 footprint/symbol generated from AMD public pinout (usaall.zip, 2025-07-22).",
-        "U2 uses the stock KiCad FBGA-96 land pattern as a placeholder: the exact DDR4",
-        "   part is not frozen (ISSI/Alliance/Micron candidates in SPEC 1.16); verify",
-        "   ballout and DS931 rate limit before population.",
+        "U2 uses the stock KiCad FBGA-96 land pattern as a placeholder: part selected",
+        "   as ISSI IS43QR16256B-083RBL (4 Gb x16, commercial, ~$51 one-off).",
+        "   Verify ballout against the ISSI datasheet and DS931 rate limit before",
+        "   population.  DigiKey has an EDA/CAD Models link for the industrial",
         "DDR4 needs VPP = 2.5 V, VDD/VDDQ = 1.2 V, SSTL12 on HP I/O banks via MIG.",
         "Stackup: 6 layers, 1.60 mm nominal, ENIG.  PCIe Gen3 x4 ~85 ohm diff target.",
     ]

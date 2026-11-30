@@ -9,7 +9,7 @@ nothing here is a frozen design.
 | Variant | Project dir | FPGA | Memory | Board file | Status |
 |---|---|---|---|---|---|
 | v1 | `hw/project/v1_au7p` | AU7P SBVC484 (19x19 mm, 0.8 mm pitch) | 2 x HyperRAM 512 Mb (24-ball 6x8 mm sites) | `pcie_snn_v1.kicad_pcb` | Fab-ready baseline mechanically; pinout and IP gating still open (SPEC §1.5) |
-| v1.5 | `hw/project/v1_5_ddr4` | AU7P SBVC484 (unchanged) | 1 x x16 DDR4 96-ball (9x13 mm) | `pcie_snn_v1_5.kicad_pcb` | Interim fallback, now generated as a floorplan skeleton. Exact DDR4 part not chosen; DS931 rate limits depend on speed grade (SPEC §1.16) |
+| v1.5 | `hw/project/v1_5_ddr4` | AU7P SBVC484 (unchanged) | 1 x x16 DDR4 96-ball (9x13 mm) | `pcie_snn_v1_5.kicad_pcb` | Interim fallback, now generated as a floorplan skeleton. Part selected: ISSI `IS43QR16256B-083RBL` (4 Gb x16, commercial, ~$51 one-off). DS931 rate limit and ballout verification still open (SPEC §1.16) |
 | v2 | `hw/project/v2_su65p` | SU65P CMVB529 (12x12 mm, 0.5 mm pitch) — provisional placeholder only | 1 x x16 LPDDR4 populated + 1 x reserved DNP channel | `pcie_snn_v2.kicad_pcb` | Provisional. Gated on AMD pinout, Vivado part support, FAE bitstream access (SPEC §1.17-§1.18) |
 
 ## DNP / reserved footprints

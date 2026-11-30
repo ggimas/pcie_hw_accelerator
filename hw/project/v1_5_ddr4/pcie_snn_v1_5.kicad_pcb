@@ -4569,7 +4569,7 @@
 			)
 			(uuid "0f05aeef-257a-578e-a049-1d74374ec26e")
 		)
-		(property "Value" "DDR4_x16_4Gb"
+		(property "Value" "IS43QR16256B-083RBL"
 			(at 0 7.5 0)
 			(layer "F.Fab")
 			(effects
@@ -5526,7 +5526,7 @@
 		(justify left top)
 	)
 )
-(gr_text "U2 uses the stock KiCad FBGA-96 land pattern as a placeholder: the exact DDR4"
+(gr_text "U2 uses the stock KiCad FBGA-96 land pattern as a placeholder: part selected"
 	(at 13 5 0)
 	(layer "Cmts.User")
 	(uuid "f374fd57-935b-514f-9448-3a0040bc47fb")
@@ -5538,7 +5538,7 @@
 		(justify left top)
 	)
 )
-(gr_text "   part is not frozen (ISSI/Alliance/Micron candidates in SPEC 1.16); verify"
+(gr_text "   as ISSI IS43QR16256B-083RBL (4 Gb x16, commercial, ~$51 one-off)."
 	(at 13 6.5 0)
 	(layer "Cmts.User")
 	(uuid "2cf1baa6-8631-5a09-b3e9-0ca91ee050a6")
@@ -5550,7 +5550,7 @@
 		(justify left top)
 	)
 )
-(gr_text "   ballout and DS931 rate limit before population."
+(gr_text "   Verify ballout against the ISSI datasheet and DS931 rate limit before"
 	(at 13 8 0)
 	(layer "Cmts.User")
 	(uuid "7d5b9140-7c07-5aaf-a974-70d7cf3f25a6")
@@ -5562,7 +5562,7 @@
 		(justify left top)
 	)
 )
-(gr_text "DDR4 needs VPP = 2.5 V, VDD/VDDQ = 1.2 V, SSTL12 on HP I/O banks via MIG."
+(gr_text "   population.  DigiKey has an EDA/CAD Models link for the industrial"
 	(at 13 9.5 0)
 	(layer "Cmts.User")
 	(uuid "ebc22d26-6c0a-52e2-98bc-452b4643c4ba")
@@ -5574,10 +5574,22 @@
 		(justify left top)
 	)
 )
-(gr_text "Stackup: 6 layers, 1.60 mm nominal, ENIG.  PCIe Gen3 x4 ~85 ohm diff target."
+(gr_text "DDR4 needs VPP = 2.5 V, VDD/VDDQ = 1.2 V, SSTL12 on HP I/O banks via MIG."
 	(at 13 11 0)
 	(layer "Cmts.User")
 	(uuid "64118c14-27b3-5949-9a5a-ef2d79077e09")
+	(effects
+		(font
+			(size 1.2 1.2)
+			(thickness 0.18)
+		)
+		(justify left top)
+	)
+)
+(gr_text "Stackup: 6 layers, 1.60 mm nominal, ENIG.  PCIe Gen3 x4 ~85 ohm diff target."
+	(at 13 12.5 0)
+	(layer "Cmts.User")
+	(uuid "b231d989-8199-58fa-93ba-50cb0cfb00c2")
 	(effects
 		(font
 			(size 1.2 1.2)
