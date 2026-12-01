@@ -95,6 +95,16 @@ Full regeneration order (each step is idempotent):
 `gen_pcb_nets.py` must come after `gen_boards.py`, which rewrites the board
 file from scratch and drops the nets.
 
+Plots are not committed.  `hw/plots/` holds previews and is gitignored; rebuild
+them with:
+
+    kicad-cli pcb export pdf -o hw/plots/pcie_snn_v1.pdf \
+        --layers F.Cu,In1.Cu,B.Cu,F.SilkS,Edge.Cuts,Dwgs.User,Cmts.User \
+        hw/project/v1_au7p/pcie_snn_v1.kicad_pcb
+
+(and the same for `v1_5_ddr4/pcie_snn_v1_5`, `v2_su65p/pcie_snn_v2`,
+`routing_test/routing_test`; schematic: `kicad-cli sch export pdf`).
+
 The boards are laid out in a local frame whose origin is the M.2 connector, so
 most of the card sits at negative coordinates.  `gen_boards.py` and
 `gen_routing_test.py` shift that frame onto the page before writing (only the

@@ -39,3 +39,6 @@ hw/lib/data/au7p_sbvc484_pin_report.json
 *.log
 *.pb
 vivado_featurestore.json
+
+# Regenerable plot output (PCB/schematic previews); see hw/README.md
+hw/plots/
