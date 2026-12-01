@@ -25,7 +25,13 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from kicad_common import board_footprint, emit_sexpr, uid, write_if_changed
+from kicad_common import (
+    board_footprint,
+    emit_sexpr,
+    sexpr_get,
+    uid,
+    write_if_changed,
+)
 
 HERE = Path(__file__).resolve().parent
 LIB = HERE.parent / "lib"
@@ -39,6 +45,26 @@ BGA24 = "Package_BGA.pretty/BGA-24_6x8mm_Layout5x5_P1.0mm.kicad_mod"
 FBGA96 = "Package_BGA.pretty/FBGA-96_9x13mm_Layout9x16_P0.8mm.kicad_mod"
 
 DATE = "2026-11-30"
+
+# Boards are laid out in a local frame whose origin is the M.2 connector, which
+# puts most of the card at negative coordinates.  KiCad's sheet origin is the
+# top-left corner of the page, so negative coordinates plot off-sheet and
+# PDF/SVG/Gerber output comes out blank.  Everything is therefore shifted by
+# this offset before it is written; local coordinates above stay readable.
+ORIGIN_X = 100.0
+ORIGIN_Y = 100.0
+
+
+def _shift_into_page(node: list) -> None:
+    """Move a footprint's own (at ...) onto the page.
+
+    Only the footprint-level ``at`` is touched: the pads' ``at`` values are
+    local to the footprint and must stay put.
+    """
+    at = sexpr_get(node, "at")
+    if at is not None:
+        at[1] = f"{float(at[1]) + ORIGIN_X:g}"
+        at[2] = f"{float(at[2]) + ORIGIN_Y:g}"
 
 # Six-layer 1.60 mm planning stackup.  Layers: F / In1 / In2 / In3 / In4 / B.
 # Thicknesses sum to exactly 1.60 mm; impedance targets still have to be
@@ -201,11 +227,16 @@ def gr_text(text: str, x: float, y: float, layer: str, size: float = 1.0, bold: 
     ]
 
 
-def note_block(lines: list[str], x: float, y: float, step: float = 1.5, size: float = 1.2) -> str:
-    """Note block placed outside the card outline, on User.Comments."""
+def note_block(lines: list[str], x: float, y: float, step: float = 1.6, size: float = 1.2) -> str:
+    """Note block placed outside the card outline, on User.Comments.
+
+    The heading is 1.8x the body size, so the body starts below it rather than
+    one ``step`` later -- otherwise the two overlap.
+    """
     out = [emit_sexpr(gr_text(lines[0], x, y, "Cmts.User", size * 1.8, bold=True))]
-    for i, line in enumerate(lines[1:], start=1):
-        out.append(emit_sexpr(gr_text(line, x, y + i * step, "Cmts.User", size)))
+    body_y = y + size * 1.8 * 1.4
+    for i, line in enumerate(lines[1:]):
+        out.append(emit_sexpr(gr_text(line, x, body_y + i * step, "Cmts.User", size)))
     return "\n".join(out)
 
 
@@ -239,13 +270,17 @@ def build_board(
     ]
 
     for fp in footprints:
+        _shift_into_page(fp)
         parts.append(emit_sexpr(fp, 1))
 
+    dx, dy = ORIGIN_X, ORIGIN_Y
     for label, x0, y0, x1, y1 in zones:
-        parts.append(emit_sexpr(gr_rect(x0, y0, x1, y1, "Dwgs.User"), 1))
-        parts.append(emit_sexpr(gr_text(label, x0 + 0.4, y0 + 0.4, "Dwgs.User", 1.2, bold=True), 1))
+        parts.append(emit_sexpr(gr_rect(x0 + dx, y0 + dy, x1 + dx, y1 + dy, "Dwgs.User"), 1))
+        parts.append(emit_sexpr(gr_text(label, x0 + 0.4 + dx, y0 + 0.4 + dy, "Dwgs.User", 1.2, bold=True), 1))
 
-    parts.append(note_block(notes, 13.0, -4.0))
+    # Notes go below the card: the zone labels inside the outline overflow to
+    # the right, so the empty area under the board is the safe place.
+    parts.append(note_block(notes, 20.0, ORIGIN_Y + 20.0))
     parts.append("\t(embedded_fonts no)")
     parts.append(")")
     return "\n".join(parts) + "\n"

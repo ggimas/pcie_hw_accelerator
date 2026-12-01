@@ -95,10 +95,12 @@ Full regeneration order (each step is idempotent):
 `gen_pcb_nets.py` must come after `gen_boards.py`, which rewrites the board
 file from scratch and drops the nets.
 
-**Known plotting bug (pre-existing):** all generated boards sit at negative
-page coordinates (v1 outline x -11.1..11.1 mm, y -76.1..4.1 mm), so PDF/SVG/
-Gerber plots come out blank.  The placements need an offset into positive page
-coordinates before any fabrication export.
+The boards are laid out in a local frame whose origin is the M.2 connector, so
+most of the card sits at negative coordinates.  `gen_boards.py` and
+`gen_routing_test.py` shift that frame onto the page before writing (only the
+footprint-level `at`; pad coordinates are footprint-local).  v1/v1.5/v2 now
+span x 88.9..111.1 mm, y 23.9..104.1 mm on A3, the routing test 45..75 mm on
+A4, and PDF/SVG plots are no longer blank.
 
 This is a **connectivity** schematic, not a fabrication drawing: regulators,
 decoupling and the HyperRAM/MGT reference resistors are not captured yet.

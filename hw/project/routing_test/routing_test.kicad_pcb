@@ -43,7 +43,7 @@
 		(generator_version "10.0")
 		(layer "F.Cu")
 		(uuid "87e8863f-d6cb-52db-bc37-248c82f63a46")
-		(at 0 0 0)
+		(at 60 60 0)
 		(descr "AMD XCAU7P SBVC484, 19x19 mm, 0.8 mm pitch, 22x22 grid, 484 balls. PROVISIONAL: generated from AMD public pinout; verify against UG575 Figure 4-5 before fabrication.")
 		(tags "AMD Xilinx Artix UltraScale+ XCAU7P SBVC484 BGA-484")
 		(property "Reference" "U1"
@@ -3567,7 +3567,7 @@
 		(generator "kicad-footprint-generator")
 		(layer "F.Cu")
 		(uuid "eaed6bbb-dfcc-5886-9ebb-2b70a81fa439")
-		(at 0 -30 0)
+		(at 60 30 0)
 		(descr "BGA-24, 6x8mm, 24 Ball, 5x5 Layout, 1.0mm Pitch, https://www.issi.com/WW/pdf/66-67WVO32M8DALL-BLL.pdf#page=32")
 		(tags "BGA 24 1.0")
 		(property "Reference" "U2"
@@ -3924,6 +3924,6 @@
 			)
 		)
 	)
-	(gr_rect (start -15 -15) (end 15 15) (stroke (width 0.1) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "73b3f201-d45b-5181-a666-6e2a460b1f67"))
+	(gr_rect (start 45 45) (end 75 75) (stroke (width 0.1) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "73b3f201-d45b-5181-a666-6e2a460b1f67"))
 	(embedded_fonts no)
 )

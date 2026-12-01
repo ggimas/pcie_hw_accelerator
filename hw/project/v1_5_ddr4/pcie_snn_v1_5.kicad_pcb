@@ -193,7 +193,7 @@
 		(generator "kicad-footprint-generator")
 		(layer "F.Cu")
 		(uuid "96e40641-5732-57dd-b2f6-cc6d8c4cb707")
-		(at 0 0 0)
+		(at 100 100 0)
 		(descr "M.2 card edge connector, https://web.archive.org/web/20210118201723/http://read.pudn.com/downloads794/doc/project/3133918/PCIe_M.2_Electromechanical_Spec_Rev1.0_Final_11012013_RS_Clean.pdf")
 		(tags "Connector PCBEdge M.2_2280-xx-M")
 		(property "Reference" "J1"
@@ -1042,7 +1042,7 @@
 		(generator_version "10.0")
 		(layer "F.Cu")
 		(uuid "50f37a1c-b54f-50dc-8fa6-7159a92d9028")
-		(at 0 -24 0)
+		(at 100 76 0)
 		(descr "AMD XCAU7P SBVC484, 19x19 mm, 0.8 mm pitch, 22x22 grid, 484 balls. PROVISIONAL: generated from AMD public pinout; verify against UG575 Figure 4-5 before fabrication.")
 		(tags "AMD Xilinx Artix UltraScale+ XCAU7P SBVC484 BGA-484")
 		(property "Reference" "U1"
@@ -4555,7 +4555,7 @@
 		(generator "kicad-footprint-generator")
 		(layer "F.Cu")
 		(uuid "2b44592c-eaeb-5d8e-b779-504504449c64")
-		(at 0 -44 0)
+		(at 100 56 0)
 		(descr "FBGA-96, 9.0x13.0mm, 96 Ball, 9x16 Layout, 0.8mm Pitch, https://insignis-tech.com/download/1884#page=87")
 		(tags "BGA 96 0.8 DDR3 DDR3L DDR4")
 		(property "Reference" "U2"
@@ -5406,8 +5406,8 @@
 		)
 	)
 	(gr_rect
-		(start -10.5 -62.5)
-		(end 10.5 -54)
+		(start 89.5 37.5)
+		(end 110.5 46)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -5417,7 +5417,7 @@
 		(uuid "9e9112be-51e2-536c-a507-86398f007426")
 	)
 	(gr_text "PWR: 3V3 -> VCCINT/VCCAUX + 1.2V VDD/VDDQ + 2.5V VPP (parts TBD)"
-		(at -10.1 -62.1 0)
+		(at 89.9 37.9 0)
 		(layer "Dwgs.User")
 		(uuid "915024b5-bd4c-5a32-848b-73fe2bfad47a")
 		(effects
@@ -5430,8 +5430,8 @@
 		)
 	)
 	(gr_rect
-		(start -10.5 -71)
-		(end 10.5 -64)
+		(start 89.5 29)
+		(end 110.5 36)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -5441,7 +5441,7 @@
 		(uuid "5e81b7ce-d304-59f0-93df-8af8e21cbebe")
 	)
 	(gr_text "QSPI config flash + JTAG/TAP (pins pending Vivado I/O planning)"
-		(at -10.1 -70.6 0)
+		(at 89.9 29.4 0)
 		(layer "Dwgs.User")
 		(uuid "10761847-b0dd-5931-8436-4e95d7d0af03")
 		(effects
@@ -5454,7 +5454,7 @@
 		)
 	)
 (gr_text "PROVISIONAL - NOT FOR FABRICATION"
-	(at 13 -4 0)
+	(at 20 120 0)
 	(layer "Cmts.User")
 	(uuid "eaa6820c-ef6f-5f7e-ac99-5c775109851e")
 	(effects
@@ -5467,7 +5467,7 @@
 	)
 )
 (gr_text "v1.5 floorplan: XCAU7P-SBVC484 + 1x x16 DDR4, M.2 2280 M-key, 6-layer 1.6 mm"
-	(at 13 -2.5 0)
+	(at 20 123.024 0)
 	(layer "Cmts.User")
 	(uuid "7a7faf95-96df-5935-a983-99d071422d64")
 	(effects
@@ -5479,7 +5479,7 @@
 	)
 )
 (gr_text "Interim fallback variant: same FPGA as v1, memory site swapped for one 96-ball"
-	(at 13 -1 0)
+	(at 20 124.624 0)
 	(layer "Cmts.User")
 	(uuid "6e5f4abf-f751-5f6d-858a-be5bc7782883")
 	(effects
@@ -5491,7 +5491,7 @@
 	)
 )
 (gr_text "   x16 DDR4 (9x13 mm, 0.8 mm pitch).  See SPEC.md 1.16 for bandwidth/BOM."
-	(at 13 0.5 0)
+	(at 20 126.224 0)
 	(layer "Cmts.User")
 	(uuid "3510d899-61d0-5633-b048-c096b22fe7d9")
 	(effects
@@ -5503,7 +5503,7 @@
 	)
 )
 (gr_text "Mechanical envelope only: no netlist, no routing, no copper pours."
-	(at 13 2 0)
+	(at 20 127.824 0)
 	(layer "Cmts.User")
 	(uuid "f374fd57-935b-514f-9448-3a0040bc47fb")
 	(effects
@@ -5515,7 +5515,7 @@
 	)
 )
 (gr_text "U1 footprint/symbol generated from AMD public pinout (usaall.zip, 2025-07-22)."
-	(at 13 3.5 0)
+	(at 20 129.424 0)
 	(layer "Cmts.User")
 	(uuid "2cf1baa6-8631-5a09-b3e9-0ca91ee050a6")
 	(effects
@@ -5527,7 +5527,7 @@
 	)
 )
 (gr_text "U2 uses the stock KiCad FBGA-96 land pattern as a placeholder: part selected"
-	(at 13 5 0)
+	(at 20 131.024 0)
 	(layer "Cmts.User")
 	(uuid "7d5b9140-7c07-5aaf-a974-70d7cf3f25a6")
 	(effects
@@ -5539,7 +5539,7 @@
 	)
 )
 (gr_text "   as ISSI IS43QR16256B-083RBL (4 Gb x16, commercial, ~$51 one-off)."
-	(at 13 6.5 0)
+	(at 20 132.624 0)
 	(layer "Cmts.User")
 	(uuid "ebc22d26-6c0a-52e2-98bc-452b4643c4ba")
 	(effects
@@ -5551,7 +5551,7 @@
 	)
 )
 (gr_text "   Verify ballout against the ISSI datasheet and DS931 rate limit before"
-	(at 13 8 0)
+	(at 20 134.224 0)
 	(layer "Cmts.User")
 	(uuid "64118c14-27b3-5949-9a5a-ef2d79077e09")
 	(effects
@@ -5563,7 +5563,7 @@
 	)
 )
 (gr_text "   population.  DigiKey has an EDA/CAD Models link for the industrial"
-	(at 13 9.5 0)
+	(at 20 135.824 0)
 	(layer "Cmts.User")
 	(uuid "b231d989-8199-58fa-93ba-50cb0cfb00c2")
 	(effects
@@ -5575,7 +5575,7 @@
 	)
 )
 (gr_text "DDR4 needs VPP = 2.5 V, VDD/VDDQ = 1.2 V, SSTL12 on HP I/O banks via MIG."
-	(at 13 11 0)
+	(at 20 137.424 0)
 	(layer "Cmts.User")
 	(uuid "af9e7d05-da54-5e43-a9af-2975a581ec5a")
 	(effects
@@ -5587,7 +5587,7 @@
 	)
 )
 (gr_text "Stackup: 6 layers, 1.60 mm nominal, ENIG.  PCIe Gen3 x4 ~85 ohm diff target."
-	(at 13 12.5 0)
+	(at 20 139.024 0)
 	(layer "Cmts.User")
 	(uuid "aa9f2d51-57c1-57ea-b8df-f92154bbe3ed")
 	(effects

@@ -193,7 +193,7 @@
 		(generator "kicad-footprint-generator")
 		(layer "F.Cu")
 		(uuid "4092745d-2438-5a0a-8860-104aab093f16")
-		(at 0 0 0)
+		(at 100 100 0)
 		(descr "M.2 card edge connector, https://web.archive.org/web/20210118201723/http://read.pudn.com/downloads794/doc/project/3133918/PCIe_M.2_Electromechanical_Spec_Rev1.0_Final_11012013_RS_Clean.pdf")
 		(tags "Connector PCBEdge M.2_2280-xx-M")
 		(property "Reference" "J1"
@@ -1042,7 +1042,7 @@
 		(generator_version "10.0")
 		(layer "F.Cu")
 		(uuid "fe11941c-29fb-5590-b08d-d60c4481c100")
-		(at 0 -18 0)
+		(at 100 82 0)
 		(descr "PROVISIONAL PLACEHOLDER ONLY - XCSU65P CMVB529, 12x12 mm, 0.5 mm pitch, 23x23 grid. Not a pinout: no AMD per-pin package data was available. Do not route, net, fabricate or program.")
 		(tags "PLACEHOLDER PROVISIONAL CMVB529 XCSU65P")
 		(property "Reference" "U1"
@@ -4870,7 +4870,7 @@
 		(generator "kicad-footprint-generator")
 		(layer "F.Cu")
 		(uuid "31b870fc-7fd5-526e-837c-73f7c8904962")
-		(at 0 -36 0)
+		(at 100 64 0)
 		(descr "PROVISIONAL-LAND-PATTERN x16 LPDDR4, 200-ball MO-311, 10 x 14.5 mm, 0.80 x 0.65 mm pitch. Copied from KiCad Package_BGA:BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm (CC-BY-SA 4.0) and checked against the ISSI IS43/46LQ16256A/AL x16 ball map on 2026-11-30. Verify the exact ordered DRAM part before population or fabrication.")
 		(tags "LPDDR4 LPDDR4X BGA-200 MO-311 provisional")
 		(property "Reference" "U2"
@@ -6453,7 +6453,7 @@
 		(generator "kicad-footprint-generator")
 		(layer "F.Cu")
 		(uuid "c1aa62dd-ffd2-5f8c-ba99-1d4d5e435c94")
-		(at 0 -54 0)
+		(at 100 46 0)
 		(descr "PROVISIONAL-LAND-PATTERN x16 LPDDR4, 200-ball MO-311, 10 x 14.5 mm, 0.80 x 0.65 mm pitch. Copied from KiCad Package_BGA:BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm (CC-BY-SA 4.0) and checked against the ISSI IS43/46LQ16256A/AL x16 ball map on 2026-11-30. Verify the exact ordered DRAM part before population or fabrication.")
 		(tags "LPDDR4 LPDDR4X BGA-200 MO-311 provisional")
 		(property "Reference" "U3"
@@ -8032,8 +8032,8 @@
 		)
 	)
 	(gr_rect
-		(start -10.5 -71)
-		(end 10.5 -60.5)
+		(start 89.5 29)
+		(end 110.5 39.5)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -8043,7 +8043,7 @@
 		(uuid "0bbcb86d-4276-5784-b46b-629e9829b94f")
 	)
 	(gr_text "PWR + LPDDR4 PMIC (size for TWO devices) + QSPI + JTAG"
-		(at -10.1 -70.6 0)
+		(at 89.9 29.4 0)
 		(layer "Dwgs.User")
 		(uuid "71a043a1-0615-55e3-ac03-a665255e2d7f")
 		(effects
@@ -8056,7 +8056,7 @@
 		)
 	)
 (gr_text "PROVISIONAL - NOT FOR FABRICATION"
-	(at 13 -4 0)
+	(at 20 120 0)
 	(layer "Cmts.User")
 	(uuid "cd1a0bc9-acf5-560c-a375-a7ab05353c41")
 	(effects
@@ -8069,7 +8069,7 @@
 	)
 )
 (gr_text "v2 floorplan: XCSU65P-CMVB529 placeholder + 1x x16 LPDDR4 populated + 1x DNP, 6-layer 1.6 mm"
-	(at 13 -2.5 0)
+	(at 20 123.024 0)
 	(layer "Cmts.User")
 	(uuid "3847b8a0-c249-54dd-b67e-9e3d6e55b891")
 	(effects
@@ -8081,7 +8081,7 @@
 	)
 )
 (gr_text "U1 is a FOOTPRINT-ONLY MECHANICAL PLACEHOLDER (12x12 mm, 0.5 mm pitch, 23x23 grid)."
-	(at 13 -1 0)
+	(at 20 124.624 0)
 	(layer "Cmts.User")
 	(uuid "0288f660-a87c-57de-97ee-822fce18ca7b")
 	(effects
@@ -8093,7 +8093,7 @@
 	)
 )
 (gr_text "   AMD publishes no per-pin CMVB529 file; Vivado 2026.2 has XCSU65P only in SBVA1024."
-	(at 13 0.5 0)
+	(at 20 126.224 0)
 	(layer "Cmts.User")
 	(uuid "dadf0a92-ab84-509b-b9e8-b81811c6eb86")
 	(effects
@@ -8105,7 +8105,7 @@
 	)
 )
 (gr_text "   Do not route it and do not assign nets until AMD supplies the exact pinout (SPEC.md 1.18/1.19)."
-	(at 13 2 0)
+	(at 20 127.824 0)
 	(layer "Cmts.User")
 	(uuid "c9f6651e-30cb-5b6f-b82b-10d44036616f")
 	(effects
@@ -8117,7 +8117,7 @@
 	)
 )
 (gr_text "U2 x16 LPDDR4, 200-ball MO-311 10x14.5 mm: POPULATED on the first build. Ball map from the"
-	(at 13 3.5 0)
+	(at 20 129.424 0)
 	(layer "Cmts.User")
 	(uuid "f810884e-c15e-5b62-93b6-6c5c490ab0d4")
 	(effects
@@ -8129,7 +8129,7 @@
 	)
 )
 (gr_text "   ISSI IS43/46LQ16256A/AL datasheet Rev. A2 (x16 table), verified pad-for-pad against the"
-	(at 13 5 0)
+	(at 20 131.024 0)
 	(layer "Cmts.User")
 	(uuid "548012a3-e692-5765-93ff-f018aa1dd930")
 	(effects
@@ -8141,7 +8141,7 @@
 	)
 )
 (gr_text "   stock KiCad BGA-200 land pattern. The exact ordered DRAM part is still open."
-	(at 13 6.5 0)
+	(at 20 132.624 0)
 	(layer "Cmts.User")
 	(uuid "13a087bd-5363-5621-90ac-23b4fe45a842")
 	(effects
@@ -8153,7 +8153,7 @@
 	)
 )
 (gr_text "U3 is the reserved second-channel footprint: DNP, no BOM line, no position-file entry"
-	(at 13 8 0)
+	(at 20 134.224 0)
 	(layer "Cmts.User")
 	(uuid "4a5a60a0-d3a6-5214-beb9-4729c07f937b")
 	(effects
@@ -8165,7 +8165,7 @@
 	)
 )
 (gr_text "   (SPEC.md 1.15.3.1). It still has to be included in SI and length-match planning, and the"
-	(at 13 9.5 0)
+	(at 20 135.824 0)
 	(layer "Cmts.User")
 	(uuid "3df002f3-efee-5098-a023-6eb0d08becbf")
 	(effects
@@ -8177,7 +8177,7 @@
 	)
 )
 (gr_text "   LPDDR4 PMIC must be sized and both channel rails routed for two devices now."
-	(at 13 11 0)
+	(at 20 137.424 0)
 	(layer "Cmts.User")
 	(uuid "ba84672f-0b1b-56c7-b2c8-b674f2f42c96")
 	(effects
@@ -8189,7 +8189,7 @@
 	)
 )
 (gr_text "Stackup: 6 layers 1.60 mm nominal is the planning minimum; UG583 prefers <131 mil for LPDDR4"
-	(at 13 12.5 0)
+	(at 20 139.024 0)
 	(layer "Cmts.User")
 	(uuid "dd7d8cc7-0473-557f-9d07-6fa6f0fb866b")
 	(effects
@@ -8201,7 +8201,7 @@
 	)
 )
 (gr_text "   rate, so expect 8 layers in production. 0.5 mm BGA escape is the main routing risk."
-	(at 13 14 0)
+	(at 20 140.624 0)
 	(layer "Cmts.User")
 	(uuid "1997b821-135b-5523-888f-205d810afb59")
 	(effects
@@ -8213,7 +8213,7 @@
 	)
 )
 (gr_text "Nothing on this board is routed or electrically verified."
-	(at 13 15.5 0)
+	(at 20 142.224 0)
 	(layer "Cmts.User")
 	(uuid "924003d0-e5d1-53fd-ab68-c468821641c4")
 	(effects

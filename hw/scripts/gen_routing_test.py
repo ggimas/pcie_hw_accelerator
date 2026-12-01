@@ -50,6 +50,12 @@ def add_net_to_pad(fp, pad_name, net_name):
         return True
     return False
 
+# Same page-offset rule as gen_boards.py: the sheet origin is the top-left
+# corner, so a local frame centred on (0, 0) would plot off-sheet.
+ORIGIN_X = 60.0
+ORIGIN_Y = 60.0
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -59,7 +65,7 @@ def main():
         lib_name="pcie_local",
         reference="U1",
         value="XCAU7P-SBVC484",
-        at=(0, 0, 0),
+        at=(ORIGIN_X, ORIGIN_Y, 0),
     )
 
     # Create HyperRAM footprint
@@ -68,7 +74,7 @@ def main():
         lib_name="Package_BGA",
         reference="U2",
         value="HyperRAM",
-        at=(0, -30, 0),
+        at=(ORIGIN_X, ORIGIN_Y - 30, 0),
     )
 
     # Assign nets to pads
@@ -116,7 +122,12 @@ def main():
     lines.append(emit_sexpr(hyperram, 1))
 
     # Board outline (simple rectangle)
-    lines.append('\t(gr_rect (start -15 -15) (end 15 15) (stroke (width 0.1) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "' + uid() + '"))')
+    lines.append(
+        f'\t(gr_rect (start {ORIGIN_X - 15:g} {ORIGIN_Y - 15:g})'
+        f' (end {ORIGIN_X + 15:g} {ORIGIN_Y + 15:g})'
+        ' (stroke (width 0.1) (type solid)) (fill none) (layer "Edge.Cuts")'
+        f' (uuid "{uid()}"))'
+    )
 
     lines.append("\t(embedded_fonts no)")
     lines.append(")")

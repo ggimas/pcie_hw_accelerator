@@ -190,7 +190,7 @@
 	(footprint "pcie_local:HyperRAM_S80KS5122_BGA-24"
 		(layer "F.Cu")
 		(uuid "0590c740-c64c-5619-beac-1fc1c71d41b5")
-		(at 6 -44)
+		(at 106 56)
 		(descr "PROVISIONAL-LAND-PATTERN HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, 1.0 mm pitch. Copied from KiCad Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm (CC-BY-SA 4.0) and checked against the Infineon S80KS5122 ballout on 2026-11-30. Verify the exact ordered part before population.")
 		(tags "HyperRAM S80KS5122 BGA-24 provisional")
 		(property "Reference" "U3"
@@ -219,7 +219,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "805300e2-7468-41a4-913a-1eec04f5cca6")
+			(uuid "5ececc01-ac89-4194-b4c7-0272a1b2f011")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -230,7 +230,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b1d55bf2-abb7-48c9-8763-427b367e7426")
+			(uuid "62056c07-98c6-4d45-90c7-8ceaa80e8761")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -583,7 +583,7 @@
 	(footprint "Connector_PCBEdge:M.2_2280-xx-M"
 		(layer "F.Cu")
 		(uuid "87e8863f-d6cb-52db-bc37-248c82f63a46")
-		(at 0 0)
+		(at 100 100)
 		(descr "M.2 card edge connector, https://web.archive.org/web/20210118201723/http://read.pudn.com/downloads794/doc/project/3133918/PCIe_M.2_Electromechanical_Spec_Rev1.0_Final_11012013_RS_Clean.pdf")
 		(tags "Connector PCBEdge M.2_2280-xx-M")
 		(property "Reference" "J1"
@@ -612,7 +612,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b4003540-290b-4a33-a1d0-3661b36625fa")
+			(uuid "16d07a73-a609-4f87-8c77-fb29bfc4ff48")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -623,7 +623,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "567df80f-504b-4a49-9361-603afdd34f82")
+			(uuid "348720c2-c57d-4c71-98c4-796896160220")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1496,7 +1496,7 @@
 	(footprint "pcie_local:XCAU7P_SBVC484"
 		(layer "F.Cu")
 		(uuid "8cca287f-bc76-5163-8b42-82098dda872c")
-		(at 0 -24)
+		(at 100 76)
 		(descr "AMD XCAU7P SBVC484, 19x19 mm, 0.8 mm pitch, 22x22 grid, 484 balls. PROVISIONAL: generated from AMD public pinout; verify against UG575 Figure 4-5 before fabrication.")
 		(tags "AMD Xilinx Artix UltraScale+ XCAU7P SBVC484 BGA-484")
 		(property "Reference" "U1"
@@ -5480,7 +5480,7 @@
 	(footprint "pcie_local:HyperRAM_S80KS5122_BGA-24"
 		(layer "F.Cu")
 		(uuid "ded68cda-c54c-5d3d-8323-425c519d00be")
-		(at -6 -44)
+		(at 94 56)
 		(descr "PROVISIONAL-LAND-PATTERN HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, 1.0 mm pitch. Copied from KiCad Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm (CC-BY-SA 4.0) and checked against the Infineon S80KS5122 ballout on 2026-11-30. Verify the exact ordered part before population.")
 		(tags "HyperRAM S80KS5122 BGA-24 provisional")
 		(property "Reference" "U2"
@@ -5509,7 +5509,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "670ea0ca-79a1-4c3d-b558-82fd9406f0a1")
+			(uuid "1a9cbfde-3d41-4f7f-a649-89edd99538c8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5520,7 +5520,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c4c77ba0-e1c6-4a6a-8fa7-0ef0e889baf6")
+			(uuid "733cc329-8548-4e9a-9bc1-cb17406e6bd5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5871,8 +5871,8 @@
 		)
 	)
 	(gr_rect
-		(start -10.5 -71)
-		(end 10.5 -64)
+		(start 89.5 29)
+		(end 110.5 36)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -5882,8 +5882,8 @@
 		(uuid "9b5d7436-04ff-5759-a2bf-6afd0f0acf96")
 	)
 	(gr_rect
-		(start -10.5 -62.5)
-		(end 10.5 -54)
+		(start 89.5 37.5)
+		(end 110.5 46)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -5893,7 +5893,7 @@
 		(uuid "f10e2e9d-a5f7-5cb5-a022-d3afbb604a83")
 	)
 	(gr_text "QSPI config flash + JTAG/TAP (pins pending Vivado I/O planning)"
-		(at -10.1 -70.6 0)
+		(at 89.9 29.4 0)
 		(layer "Dwgs.User")
 		(uuid "39c4f33f-2471-5cfe-91ff-7b6c6f0096ec")
 		(effects
@@ -5906,7 +5906,7 @@
 		)
 	)
 	(gr_text "PWR: 3V3 -> VCCINT/VCCAUX/VCCBRAM + VCCO banks (parts TBD)"
-		(at -10.1 -62.1 0)
+		(at 89.9 37.9 0)
 		(layer "Dwgs.User")
 		(uuid "3bde8cd5-9d5e-5a7e-814e-e9e487ee48b9")
 		(effects
@@ -5919,7 +5919,7 @@
 		)
 	)
 	(gr_text "v1 floorplan: XCAU7P-SBVC484 + 2x HyperRAM, M.2 2280 M-key, 6-layer 1.6 mm"
-		(at 13 -2.5 0)
+		(at 20 123.024 0)
 		(layer "Cmts.User")
 		(uuid "34ef060a-687b-52d4-84fb-365520ba74ad")
 		(effects
@@ -5931,7 +5931,7 @@
 		)
 	)
 	(gr_text "Mechanical envelope only: no netlist, no routing, no copper pours. See SPEC.md 1.19."
-		(at 13 -1 0)
+		(at 20 124.624 0)
 		(layer "Cmts.User")
 		(uuid "5b53ebaa-ffcf-5490-811c-a322dca831f4")
 		(effects
@@ -5943,7 +5943,7 @@
 		)
 	)
 	(gr_text "U1 footprint/symbol generated from AMD public pinout (usaall.zip, 2025-07-22) and UG575 v1.23;"
-		(at 13 0.5 0)
+		(at 20 126.224 0)
 		(layer "Cmts.User")
 		(uuid "522b77f5-428f-5662-a704-63077a51198c")
 		(effects
@@ -5955,7 +5955,7 @@
 		)
 	)
 	(gr_text "   19x19 mm body, 22x22 ball grid at 0.8 mm pitch, A1 at (-8.4,-8.4), 0.40 mm max lands."
-		(at 13 2 0)
+		(at 20 127.824 0)
 		(layer "Cmts.User")
 		(uuid "4f26ddfa-cf29-5780-8ef3-b57cecdfaa3d")
 		(effects
@@ -5967,7 +5967,7 @@
 		)
 	)
 	(gr_text "   The AMD pinout data is project-local and gitignored; do not redistribute it."
-		(at 13 3.5 0)
+		(at 20 129.424 0)
 		(layer "Cmts.User")
 		(uuid "8daa03ef-77d4-5708-aaef-91d37c826a1f")
 		(effects
@@ -5979,7 +5979,7 @@
 		)
 	)
 	(gr_text "U2/U3 HyperRAM 24-ball 6x8 mm sites use the project-local"
-		(at 13 5 0)
+		(at 20 131.024 0)
 		(layer "Cmts.User")
 		(uuid "00ec5d7a-72bd-5472-9879-deeb7f465a42")
 		(effects
@@ -5991,7 +5991,7 @@
 		)
 	)
 	(gr_text "   HyperRAM_S80KS5122 symbol/footprint (generated from the Infineon"
-		(at 13 6.5 0)
+		(at 20 132.624 0)
 		(layer "Cmts.User")
 		(uuid "a7a91819-061e-5c37-9e7b-7dc484165b30")
 		(effects
@@ -6003,7 +6003,7 @@
 		)
 	)
 	(gr_text "   datasheet Rev. C).  Part selected: S80KS5122GABHI020 (industrial,"
-		(at 13 8 0)
+		(at 20 134.224 0)
 		(layer "Cmts.User")
 		(uuid "95338fd9-afbf-5de9-b70d-496c21520c6c")
 		(effects
@@ -6015,7 +6015,7 @@
 		)
 	)
 	(gr_text "   -40 to +85 C).  DigiKey has an EDA/CAD Models link for this part."
-		(at 13 9.5 0)
+		(at 20 135.824 0)
 		(layer "Cmts.User")
 		(uuid "115b0af3-c07c-51f7-a25f-de7c6d03773c")
 		(effects
@@ -6027,7 +6027,7 @@
 		)
 	)
 	(gr_text "v1.5 DDR4 variant (one 96-ball x16 DDR4 in place of U2/U3) is documented in"
-		(at 13 11 0)
+		(at 20 137.424 0)
 		(layer "Cmts.User")
 		(uuid "bfab658d-ab7e-5aa4-b1a2-d8549c374163")
 		(effects
@@ -6039,7 +6039,7 @@
 		)
 	)
 	(gr_text "   hw/project/BUILD_MATRIX.md and is not generated until the DDR4 part is chosen (SPEC.md 1.16)."
-		(at 13 12.5 0)
+		(at 20 139.024 0)
 		(layer "Cmts.User")
 		(uuid "312fd13b-5149-5a13-a7a8-d410c44995c3")
 		(effects
@@ -6051,7 +6051,7 @@
 		)
 	)
 	(gr_text "Stackup: 6 layers, 1.60 mm nominal, ENIG. Impedance targets (PCIe Gen3 x4 ~85 ohm diff) still"
-		(at 13 14 0)
+		(at 20 140.624 0)
 		(layer "Cmts.User")
 		(uuid "2292daa9-b210-5154-9582-ac093ce8bd65")
 		(effects
@@ -6063,7 +6063,7 @@
 		)
 	)
 	(gr_text "   to be solved with the real fab; this is a planning stackup, not a fab release."
-		(at 13 15.5 0)
+		(at 20 142.224 0)
 		(layer "Cmts.User")
 		(uuid "0d3ad3f9-c7c8-5aa6-b1f7-f75f4fb0f097")
 		(effects
@@ -6075,7 +6075,7 @@
 		)
 	)
 	(gr_text "PROVISIONAL - NOT FOR FABRICATION"
-		(at 13 -4 0)
+		(at 20 120 0)
 		(layer "Cmts.User")
 		(uuid "9db84558-0440-5dc0-9761-634e8308c865")
 		(effects
