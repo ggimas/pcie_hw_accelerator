@@ -6,83 +6,56 @@ assignment below is marked `TBD` until the PCB routing is complete.
 
 ## 1. M.2 M-key edge connector (standardised pins)
 
-Source: PCI-SIG M.2 (NGFF) Electromechanical Specification Rev 1.0,
-Section 5 "Module Pin Assignments (M Key)".  These pin numbers are fixed by
-the standard and do not depend on the FPGA or the PCB routing.
+Source: PCI-SIG M.2 (NGFF) Electromechanical Specification, Key M.  Verified
+on 2026-12-01 against the stock `Connector_PCBEdge:M.2_2280-xx-M` footprint:
+the key removes **positions 59-66**, so a Key-M card has 67 contacts, not 75.
+
+Signal names follow the specification and are written from the **host**
+point of view.  On the card (this board) that means:
+
+* `PERn/p` are **card transmit** (host receive) -> FPGA `MGTHTXP/N`.
+* `PETn/p` are **card receive** (host transmit) -> FPGA `MGTHRXP/N`.
 
 | M.2 pin | Signal | Direction (card) | Notes |
 |---:|---|---|---|
-| 1 | GND | — | |
-| 2 | 3.3V | power in | M.2 3V3 supply |
-| 3 | GND | — | |
-| 4 | 3.3V | power in | |
-| 5 | PERST# | input | Active low; PCIe reset from host |
-| 6 | (reserved) | — | |
-| 7 | GND | — | |
-| 8 | (reserved) | — | |
-| 9 | GND | — | |
-| 10 | (reserved) | — | |
-| 11 | GND | — | |
-| 12-20 | (reserved / SMBus / etc.) | — | Not used by this design |
-| 21 | GND | — | |
-| 22 | (reserved) | — | |
-| 23 | PETp0 | output | PCIe TX lane 0 + |
-| 24 | (reserved) | — | |
-| 25 | PETn0 | output | PCIe TX lane 0 − |
-| 26 | (reserved) | — | |
-| 27 | GND | — | |
-| 28 | (reserved) | — | |
-| 29 | PERp0 | input | PCIe RX lane 0 + |
-| 30 | (reserved) | — | |
-| 31 | PERn0 | input | PCIe RX lane 0 − |
-| 32 | (reserved) | — | |
-| 33 | GND | — | |
-| 34 | (reserved) | — | |
-| 35 | PETp1 | output | PCIe TX lane 1 + |
-| 36 | (reserved) | — | |
-| 37 | PETn1 | output | PCIe TX lane 1 − |
-| 38 | (reserved) | — | |
-| 39 | GND | — | |
-| 40 | (reserved) | — | |
-| 41 | PERp1 | input | PCIe RX lane 1 + |
-| 42 | (reserved) | — | |
-| 43 | PERn1 | input | PCIe RX lane 1 − |
-| 44 | (reserved) | — | |
-| 45 | GND | — | |
-| 46 | (reserved) | — | |
-| 47 | PETp2 | output | PCIe TX lane 2 + |
-| 48 | (reserved) | — | |
-| 49 | PETn2 | output | PCIe TX lane 2 − |
-| 50 | (reserved) | — | |
-| 51 | GND | — | |
-| 52 | (reserved) | — | |
-| 53 | PERp2 | input | PCIe RX lane 2 + |
-| 54 | (reserved) | — | |
-| 55 | PERn2 | input | PCIe RX lane 2 − |
-| 56 | (reserved) | — | |
-| 57 | GND | — | |
-| 58 | (reserved) | — | |
-| 59 | PETp3 | output | PCIe TX lane 3 + |
-| 60 | (reserved) | — | |
-| 61 | PETn3 | output | PCIe TX lane 3 − |
-| 62 | (reserved) | — | |
-| 63 | GND | — | |
-| 64 | (reserved) | — | |
-| 65 | PERp3 | input | PCIe RX lane 3 + |
-| 66 | (reserved) | — | |
-| 67 | PERn3 | input | PCIe RX lane 3 − |
-| 68 | (reserved) | — | |
-| 69 | GND | — | |
-| 70 | (reserved) | — | |
-| 71 | GND | — | |
-| 72 | (reserved) | — | |
-| 73 | GND | — | |
-| 74 | (reserved) | — | |
-| 75 | (reserved) | — | |
+| 1,3,9,15,21,27,33,39,45,51,57,71,73,75 | GND | — | |
+| 2,4,12,14,16,18,70,72,74 | 3.3V | power in | M.2 3V3 supply |
+| 5 | PERn3 | output | card TX lane 3 − -> FPGA `MGTHTXN3` |
+| 7 | PERp3 | output | card TX lane 3 + -> FPGA `MGTHTXP3` |
+| 11 | PETn3 | input | card RX lane 3 − <- FPGA `MGTHRXN3` |
+| 13 | PETp3 | input | card RX lane 3 + <- FPGA `MGTHRXP3` |
+| 17 | PERn2 | output | card TX lane 2 − -> FPGA `MGTHTXN2` |
+| 19 | PERp2 | output | card TX lane 2 + -> FPGA `MGTHTXP2` |
+| 23 | PETn2 | input | card RX lane 2 − <- FPGA `MGTHRXN2` |
+| 25 | PETp2 | input | card RX lane 2 + <- FPGA `MGTHRXP2` |
+| 29 | PERn1 | output | card TX lane 1 − -> FPGA `MGTHTXN1` |
+| 31 | PERp1 | output | card TX lane 1 + -> FPGA `MGTHTXP1` |
+| 35 | PETn1 | input | card RX lane 1 − <- FPGA `MGTHRXN1` |
+| 37 | PETp1 | input | card RX lane 1 + <- FPGA `MGTHRXP1` |
+| 41 | PERn0 | output | card TX lane 0 − -> FPGA `MGTHTXN0` |
+| 43 | PERp0 | output | card TX lane 0 + -> FPGA `MGTHTXP0` |
+| 47 | PETn0 | input | card RX lane 0 − <- FPGA `MGTHRXN0` |
+| 49 | PETp0 | input | card RX lane 0 + <- FPGA `MGTHRXP0` |
+| 50 | PERST# | input | active low reset from host |
+| 52 | CLKREQ# | output | tied low on the card so the host keeps REFCLK on |
+| 53 | REFCLKn | input | 100 MHz reference clock − |
+| 55 | REFCLKp | input | 100 MHz reference clock + |
+| 54 | PEWAKE# | output | not used (NC) |
+| 59-66 | — | — | **key notch, no contacts** |
+| 56,58,67 | NC | — | |
+| 68 | SUSCLK | input | 32.768 kHz, not used |
+| 69 | PEDET | input | leave open for a PCIe module |
+| 38 | DEVSLP | input | not used |
+| 10 | LED_1# | output | not used |
+| 40,42,44 | SMB_CLK / SMB_DATA / ALERT# | — | not used |
 
-**Note:** REFCLK (100 MHz differential) is on pins 49/51 in some M.2 keyings
-and 12/14 or 43/45 in others depending on the carrier.  The carrier's
-schematic must be checked.  For PCIe Gen3 x4, the REFCLK is 100 MHz ±300 ppm.
+The first revision of this table put PCIe lanes on pins 59-66, which do not
+exist on a Key-M card edge.  Corrected 2026-12-01; the generator
+`hw/scripts/gen_m2_connector.py` now encodes the verified map, and the
+generated schematic connects those pins.
+
+**REFCLK** is pins 53/55 on a Key-M socket (not 49/51 — those are `PETn0` and
+`GND`).  For PCIe Gen3 x4 the reference is 100 MHz ±300 ppm.
 
 ## 2. FPGA I/O bank plan (AU7P / SBVC484)
 
@@ -90,8 +63,8 @@ schematic must be checked.  For PCIe Gen3 x4, the REFCLK is 100 MHz ±300 ppm.
 |---|---|---:|---:|---|
 | 65 | HP | 1.8 V | 52 | PCIe control (PERST#, status LED, QSPI) |
 | 66 | HP | 1.8 V | 54 | PCIe control (remaining) |
-| 84 | HD | 3.3 V | 24 | HyperRAM 0 (CS, CK, CK#, DQ, RWDS, RESET#) |
-| 85 | HD | 3.3 V | 24 | HyperRAM 1 (CS, CK, CK#, DQ, RWDS, RESET#) |
+| 84 | HD | 1.8 V | 24 | HyperRAM 0 (CS, CK, CK#, DQ, RWDS, RESET#) |
+| 85 | HD | 1.8 V | 24 | HyperRAM 1 (CS, CK, CK#, DQ, RWDS, RESET#) |
 | 86 | HD | 3.3 V | 24 | QSPI flash + JTAG |
 | 104 | HD | 3.3 V | 26 | (spare) |
 | 105 | HD | 3.3 V | 26 | (spare) |
@@ -100,9 +73,12 @@ schematic must be checked.  For PCIe Gen3 x4, the REFCLK is 100 MHz ±300 ppm.
 
 **Rationale:**
 - PCIe GTH lanes use bank 124 (4 quads) — dedicated, no I/O planning needed.
-- HyperRAM interfaces use HD banks 84/85 (3.3 V) for the 8-bit DDR data bus.
-  HD banks support up to 200 MHz DDR (400 Mbps) which covers HyperRAM's
-  200 MHz CK (400 Mbps DDR).
+- HyperRAM interfaces use HD banks 84/85 at **1.8 V**: the selected
+  `S80KS5122GABHI020` is a 1.8 V HyperBus part.  HD banks support up to
+  200 MHz DDR (400 Mbps), which covers HyperRAM's 200 MHz CK (400 Mbps DDR).
+  **Open correction:** `au7p_pcie.xdc` and `io_plan.tcl` still emit
+  `LVCMOS33` for `hr0_*`/`hr1_*`; they must be changed to `LVCMOS18` and the
+  design re-synthesised before the next bitstream.
 - PCIe control signals (PERST#, status, etc.) use HP banks 65/66 (1.8 V,
   LVCMOS18) for speed and voltage compatibility with the PCIe hard block.
 - QSPI config flash and JTAG use HD bank 86.
@@ -156,7 +132,7 @@ On 2026-11-30, Vivado's `place_ports` was run on the AU7P synthesized design.
 All user I/O was auto-placed into the designated banks.  These assignments are
 in `hw/vivado/constraints/au7p_pcie.xdc`.
 
-### HyperRAM 0 (bank 84, LVCMOS33)
+### HyperRAM 0 (bank 84, should be LVCMOS18)
 
 | Port | Pin |
 |---|---|
@@ -174,7 +150,7 @@ in `hw/vivado/constraints/au7p_pcie.xdc`.
 | hr0_reset_n | W7 |
 | hr0_rwds | Y6 |
 
-### HyperRAM 1 (bank 85, LVCMOS33)
+### HyperRAM 1 (bank 85, should be LVCMOS18)
 
 | Port | Pin |
 |---|---|
@@ -221,5 +197,8 @@ in `hw/vivado/constraints/au7p_pcie.xdc`.
 5. **Timing closure** — after pin assignment, run implementation and check
    WNS/TNS.  The PCIe IP's internal timing is the critical path.
 
-Until these are done, the XDC remains a template and implementation
-(place & route) cannot succeed.
+The XDC is still a template in the sense that the HyperRAM I/O standard is
+wrong (LVCMOS33 instead of LVCMOS18) and `sys_clk_p/n` is unassigned, but
+place & route has already completed for the current constraints (WNS 6.769 ns
+on 2026-11-30).  Changing the HyperRAM banks to 1.8 V requires re-running
+synthesis, implementation and timing.
