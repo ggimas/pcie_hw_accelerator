@@ -11039,7 +11039,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 110.49 90.17 0)
 			(effects
 				(font
@@ -11049,7 +11049,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 110.49 90.17 0)
 			(effects
 				(font
@@ -11292,7 +11292,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 270.51 90.17 0)
 			(effects
 				(font
@@ -11302,7 +11302,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 270.51 90.17 0)
 			(effects
 				(font
@@ -11758,7 +11758,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 430.53 90.17 0)
 			(effects
 				(font
@@ -11768,7 +11768,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 430.53 90.17 0)
 			(effects
 				(font
@@ -12207,7 +12207,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 590.55 90.17 0)
 			(effects
 				(font
@@ -12217,7 +12217,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 590.55 90.17 0)
 			(effects
 				(font
@@ -12674,7 +12674,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 110.49 240.03 0)
 			(effects
 				(font
@@ -12684,7 +12684,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 110.49 240.03 0)
 			(effects
 				(font
@@ -13141,7 +13141,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 270.51 240.03 0)
 			(effects
 				(font
@@ -13151,7 +13151,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 270.51 240.03 0)
 			(effects
 				(font
@@ -13387,7 +13387,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 430.53 240.03 0)
 			(effects
 				(font
@@ -13397,7 +13397,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 430.53 240.03 0)
 			(effects
 				(font
@@ -13633,7 +13633,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 590.55 240.03 0)
 			(effects
 				(font
@@ -13643,7 +13643,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 590.55 240.03 0)
 			(effects
 				(font
@@ -13879,7 +13879,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 110.49 389.89 0)
 			(effects
 				(font
@@ -13889,7 +13889,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 110.49 389.89 0)
 			(effects
 				(font
@@ -14125,7 +14125,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 270.51 389.89 0)
 			(effects
 				(font
@@ -14135,7 +14135,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 270.51 389.89 0)
 			(effects
 				(font
@@ -14649,7 +14649,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 430.53 389.89 0)
 			(effects
 				(font
@@ -14659,7 +14659,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 430.53 389.89 0)
 			(effects
 				(font
@@ -16191,7 +16191,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 590.55 389.89 0)
 			(effects
 				(font
@@ -16201,7 +16201,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 590.55 389.89 0)
 			(effects
 				(font
@@ -17805,7 +17805,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-ultrascale-plus.html"
 			(at 270.51 539.75 0)
 			(effects
 				(font
@@ -17815,7 +17815,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "AMD Artix UltraScale+ XCAU7P in SBVC484. PROVISIONAL project-local CAD generated from AMD's public package pinout; verify before schematic/PCB freeze."
 			(at 270.51 539.75 0)
 			(effects
 				(font
@@ -19428,7 +19428,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 759.46 59.69 0)
 			(effects
 				(font
@@ -19687,7 +19687,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 759.46 165.1 0)
 			(effects
 				(font
@@ -19874,7 +19874,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 762 270.51 0)
 			(effects
 				(font
@@ -19965,7 +19965,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 759.46 374.65 0)
 			(effects
 				(font
@@ -20080,7 +20080,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 762 480.06 0)
 			(effects
 				(font
@@ -20171,7 +20171,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 759.46 585.47 0)
 			(effects
 				(font
@@ -20286,7 +20286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 759.46 689.61 0)
 			(effects
 				(font
@@ -20387,7 +20387,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 929.64 59.69 0)
 			(effects
 				(font
@@ -20646,7 +20646,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 929.64 165.1 0)
 			(effects
 				(font
@@ -20833,7 +20833,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 932.18 270.51 0)
 			(effects
 				(font
@@ -20924,7 +20924,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 929.64 374.65 0)
 			(effects
 				(font
@@ -21039,7 +21039,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 932.18 480.06 0)
 			(effects
 				(font
@@ -21130,7 +21130,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 929.64 585.47 0)
 			(effects
 				(font
@@ -21245,7 +21245,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL HyperRAM 512 Mb, 24-ball FBGA 6x8 mm, HyperBus interface. Ball map from Infineon S80KS5122 datasheet Rev. C."
 			(at 929.64 689.61 0)
 			(effects
 				(font
@@ -21304,7 +21304,7 @@
 		(at 1079.5 260.35 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "1e3d1934-2523-59dc-b8c7-72fb54b54744")
@@ -21346,7 +21346,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PROVISIONAL M.2 Key-M card-edge connector, card-side view. 67 contacts (positions 59-66 are the key notch)."
 			(at 1079.5 260.35 0)
 			(effects
 				(font
@@ -22613,7 +22613,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 63.5 759.46 0)
 			(effects
 				(font
@@ -22704,7 +22704,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 127 759.46 0)
 			(effects
 				(font
@@ -22795,7 +22795,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 190.5 759.46 0)
 			(effects
 				(font
@@ -22886,7 +22886,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 254 759.46 0)
 			(effects
 				(font
@@ -22977,7 +22977,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 317.5 759.46 0)
 			(effects
 				(font
@@ -23068,7 +23068,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 381 759.46 0)
 			(effects
 				(font
@@ -23159,7 +23159,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 444.5 759.46 0)
 			(effects
 				(font
@@ -23250,7 +23250,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Special symbol for telling ERC where power comes from"
 			(at 508 759.46 0)
 			(effects
 				(font

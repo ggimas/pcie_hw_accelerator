@@ -70,10 +70,35 @@ surrogate for BGA escape feasibility only.
 * one `PWR_FLAG` per power rail.
 
 `kicad-cli sch erc` reports **0 violations**, and the exported netlist contains
-every pin exactly once (U1 484, U2 24, U3 24, J1 67).  Regenerate with:
+every pin exactly once (U1 484, U2 24, U3 24, J1 67).
+
+## Netlist -> PCB (v1)
+
+`project/v1_au7p/pcie_snn_v1.kicad_pcb` carries those nets.  KiCad 10 has no
+`kicad-cli` netlist-import command, so `scripts/gen_pcb_nets.py` does it with
+the `pcbnew` Python API (export netlist, assign every pad's net, sync the
+Value/Datasheet/Description fields, save only if bytes changed).  `pcbnew`
+only imports from KiCad's own interpreter, so the script re-executes itself
+with the one inside an extracted AppImage.
+
+The v1 board now has 337 nets and all 599 pads assigned (U1 484, U2 24, U3 24,
+J1 67).  `kicad-cli pcb drc --schematic-parity` reports **0 parity issues**;
+the only findings are 262 `unconnected_items`, i.e. the unrouted ratsnest.
+
+Full regeneration order (each step is idempotent):
 
     python3 hw/scripts/gen_m2_connector.py
     python3 hw/scripts/gen_v1_schematic.py
+    python3 hw/scripts/gen_boards.py          # re-makes the floorplan, drops nets
+    python3 hw/scripts/gen_pcb_nets.py        # re-imports the netlist
+
+`gen_pcb_nets.py` must come after `gen_boards.py`, which rewrites the board
+file from scratch and drops the nets.
+
+**Known plotting bug (pre-existing):** all generated boards sit at negative
+page coordinates (v1 outline x -11.1..11.1 mm, y -76.1..4.1 mm), so PDF/SVG/
+Gerber plots come out blank.  The placements need an offset into positive page
+coordinates before any fabrication export.
 
 This is a **connectivity** schematic, not a fabrication drawing: regulators,
 decoupling and the HyperRAM/MGT reference resistors are not captured yet.
@@ -96,6 +121,6 @@ It also records two corrections to earlier documents:
    AMD CMVB529 package support.  See SPEC §1.17-§1.19.
 7. Supplier/aggregator ECAD check: recorded in `docs/CAD_SOURCES.md`.
 8. v1 schematic capture: generated connectivity schematic, ERC-clean; netlist
-   import into the PCB still to do.
+   imported into the PCB (schematic-parity DRC clean, 337 nets).
 
 Nothing here is approved for fabrication.

@@ -46,6 +46,11 @@ LIB = ROOT / "lib" / "pcie_local.kicad_symdir"
 XDC = ROOT / "vivado" / "constraints" / "au7p_pcie.xdc"
 OUT = ROOT / "project" / "v1_au7p" / "pcie_snn_v1.kicad_sch"
 
+AMD_DATASHEET = (
+    "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/"
+    "artix-ultrascale-plus.html"
+)
+
 WIRE = 5.08
 GRID = 1.27
 SHEET_UUID = str(uuid.uuid5(uuid.NAMESPACE_DNS, "pcie_hw_accelerator/v1_schematic"))
@@ -320,23 +325,31 @@ def property_node(name, value, x, y, show=False, justify="left") -> list:
     ]
 
 
+def symbol_description(sym: Sym) -> str:
+    for p in sexpr_all(sym.node, "property"):
+        if p[1].strip('"') == "Description":
+            return p[2].strip('"')
+    return ""
+
+
 def instance_node(sym: Sym, ref, value, footprint, x, y, unit,
-                  ref_at, val_at, show_value) -> list:
+                  ref_at, val_at, show_value, in_bom=True,
+                  datasheet="~") -> list:
     node = [
         "symbol",
         ["lib_id", f'"{sym.lib_id}"'],
         ["at", fmt(x), fmt(y), "0"],
         ["unit", str(unit)],
         ["exclude_from_sim", "no"],
-        ["in_bom", "yes"],
+        ["in_bom", "yes" if in_bom else "no"],
         ["on_board", "yes"],
         ["dnp", "no"],
         ["uuid", f'"{uid()}"'],
         property_node("Reference", ref, ref_at[0], ref_at[1], show=True),
         property_node("Value", value, val_at[0], val_at[1], show=show_value),
         property_node("Footprint", footprint, x, y, show=False),
-        property_node("Datasheet", "~", x, y, show=False),
-        property_node("Description", "", x, y, show=False),
+        property_node("Datasheet", datasheet, x, y, show=False),
+        property_node("Description", symbol_description(sym), x, y, show=False),
     ]
     for p in sym.units[unit]["pins"]:
         node.append(["pin", f'"{p.number}"', ["uuid", f'"{uid()}"']])
@@ -383,7 +396,8 @@ def unit_extent(sym: Sym, unit: int):
 
 
 def place_unit(out, sym, unit, ref, value, footprint, cx, cy, net_fn,
-               show_value=False, unit_note=None):
+               show_value=False, unit_note=None, in_bom=True,
+               datasheet="~"):
     minx, miny, maxx, maxy = unit_extent(sym, unit)
     bx = snap(cx - (minx + maxx) / 2)
     by = snap(cy + (miny + maxy) / 2)
@@ -392,7 +406,8 @@ def place_unit(out, sym, unit, ref, value, footprint, cx, cy, net_fn,
     val_at = (bx + minx, by - miny + 6.5)
     out.append(
         instance_node(sym, ref, value, footprint, bx, by, unit,
-                      ref_at, val_at, show_value)
+                      ref_at, val_at, show_value, in_bom=in_bom,
+                      datasheet=datasheet)
     )
 
     for p in sym.units[unit]["pins"]:
@@ -461,6 +476,7 @@ def build(stock_power: Path) -> str:
             "pcie_local:XCAU7P_SBVC484", cx, cy,
             lambda p: fpga_net(p, xdc),
             show_value=False, unit_note=unit_notes.get(unit),
+            datasheet=AMD_DATASHEET,
         )
 
     # --- U2/U3: HyperRAM, all 7 units each -------------------------------
@@ -480,6 +496,10 @@ def build(stock_power: Path) -> str:
         "Connector_PCBEdge:M.2_2280-xx-M", 1080, 260,
         lambda p: M2_NETS.get(p.number),
         show_value=True,
+        # The M.2 card edge is the PCB itself, not a purchased part; the stock
+        # footprint is flagged exclude_from_bom/exclude_from_pos_files and the
+        # symbol instance has to agree or schematic-parity DRC complains.
+        in_bom=False,
     )
 
     # --- Power flags ------------------------------------------------------
