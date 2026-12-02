@@ -20,6 +20,12 @@ streams inputs and weights and periodically snapshots state to NVMe.
 The card is workload-agnostic: it runs a generic SNN timestep loop. A concrete
 example application will be documented separately.
 
+The card under development is a **generic PCIe Gen3 x4 endpoint**, not tied to a
+proprietary host interface. Several cards can be installed on inexpensive COTS
+carrier cards (for example a quad-M.2 adapter), where each card enumerates as
+its own independent PCIe endpoint. That allows more than one SNN to be
+accelerated independently and in parallel on a single host.
+
 ## Variants explored
 
 Three hardware variants are being carried in parallel; they differ in FPGA
