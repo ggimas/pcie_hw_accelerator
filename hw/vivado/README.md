@@ -18,6 +18,10 @@ and machine-specific state; they are never committed.
   modes (`beh` and real `IDDR`/`ODDR`).
 - `check_hyperram_ddr_synth.tcl` — scratch-project synthesis check that the
   DDR datapath retargets to `IDDRE1` / `OSERDESE3` on AU7P.
+- `check_bank84_place.tcl` — place+route check of the datapath in HD bank 84;
+  reports `HD_BANK_DDR=UNSUPPORTED` (SPEC.md §1.19.8).
+- `check_hp_place.tcl` — positive control: same datapath in HP bank 65;
+  must print `HP_BANK_DDR=SUPPORTED` with 0 routing errors.
 - `tb/hyperram_model.v` — behavioural S80KS5122 model (CA decode, latency,
   DDR data phase).
 - `tb/tb_hyperram_ctrl.v` — self-checking write/read-back testbench.
