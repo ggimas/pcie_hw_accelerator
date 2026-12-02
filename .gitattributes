@@ -1,0 +1,7 @@
+# Pin HDL language detection for GitHub Linguist.
+# `.v` is ambiguous (also used by Coq and V), so state the intent explicitly.
+*.v    linguist-language=Verilog
+*.vh   linguist-language=Verilog
+*.sv   linguist-language=SystemVerilog
+*.svh  linguist-language=SystemVerilog
+*.tcl  linguist-language=Tcl
