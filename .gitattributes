@@ -5,3 +5,5 @@
 *.sv   linguist-language=SystemVerilog
 *.svh  linguist-language=SystemVerilog
 *.tcl  linguist-language=Tcl
+*.py   linguist-language=Python
+*.sh   linguist-language=Shell
