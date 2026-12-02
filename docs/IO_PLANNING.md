@@ -61,10 +61,10 @@ generated schematic connects those pins.
 
 | Bank | Type | VCCO | Count | Assigned to |
 |---|---|---:|---:|---|
-| 65 | HP | 1.8 V | 52 | PCIe control (PERST#, status LED, QSPI) |
-| 66 | HP | 1.8 V | 54 | PCIe control (remaining) |
-| 84 | HD | 1.8 V | 24 | HyperRAM 0 (CS, CK, CK#, DQ, RWDS, RESET#) |
-| 85 | HD | 1.8 V | 24 | HyperRAM 1 (CS, CK, CK#, DQ, RWDS, RESET#) |
+| 65 | HP | 1.8 V | 52 | HyperRAM 0/1 buses (DDR-capable) + PCIe control |
+| 66 | HP | 1.8 V | 54 | PCIe control (remaining) / spare |
+| 84 | HD | 1.8 V | 24 | spare — DDR not supported here (see note) |
+| 85 | HD | 1.8 V | 24 | spare — DDR not supported here (see note) |
 | 86 | HD | 3.3 V | 24 | QSPI flash + JTAG |
 | 104 | HD | 3.3 V | 26 | (spare) |
 | 105 | HD | 3.3 V | 26 | (spare) |
@@ -73,12 +73,18 @@ generated schematic connects those pins.
 
 **Rationale:**
 - PCIe GTH lanes use bank 124 (4 quads) — dedicated, no I/O planning needed.
-- HyperRAM interfaces use HD banks 84/85 at **1.8 V**: the selected
-  `S80KS5122GABHI020` is a 1.8 V HyperBus part.  HD banks support up to
-  200 MHz DDR (400 Mbps), which covers HyperRAM's 200 MHz CK (400 Mbps DDR).
-  **Open correction:** `au7p_pcie.xdc` and `io_plan.tcl` still emit
-  `LVCMOS33` for `hr0_*`/`hr1_*`; they must be changed to `LVCMOS18` and the
-  design re-synthesised before the next bitstream.
+- HyperRAM interfaces were planned on HD banks 84/85 at **1.8 V** (the
+  `S80KS5122GABHI020` is a 1.8 V HyperBus part), but **that is not viable for
+  DDR**.  Verified 2026-12-02 (`SPEC.md` §1.19.8,
+  `hw/vivado/check_bank84_place.tcl`): a bidirectional pad using `IDDRE1` +
+  `ODDRE1`/`OSERDESE3` is only legal in HP I/O banks (UG861 "Bidirectional
+  Support by I/O Bank").  On AU7P HD banks the placer places the cells but
+  `report_route_status` reports `Invalid Programming for Sites: HDIOLOGIC_*`
+  and 52 nets go unrouted (`route_design Complete, Failed Nets!`).  HD banks
+  also expose no `IDELAY`/`ODELAY` sites on this device.  The HyperRAM bus
+  therefore moves to the HP banks 65/66, which is what `SPEC.md` §1.13
+  already required.  The `LVCMOS18` standard (fixed 2026-12-02) stays correct
+  for the 1.8 V part.
 - PCIe control signals (PERST#, status, etc.) use HP banks 65/66 (1.8 V,
   LVCMOS18) for speed and voltage compatibility with the PCIe hard block.
 - QSPI config flash and JTAG use HD bank 86.
@@ -97,8 +103,10 @@ Each HyperRAM site (24-ball 6x8 mm, 5x5 grid at 1.0 mm pitch) needs:
 | RESET# | 1 | output | Active low reset |
 
 Total: 13 pins per HyperRAM (12 I/O + VDD/VSS power).  Both sites (U2, U3)
-are independent and can share a bank if pin count allows, but separate banks
-(84, 85) are preferred for timing.
+are independent.  They must live in **HP** banks (65/66), not the HD banks
+84/85 originally proposed: see the DDR limitation above and `SPEC.md`
+§1.19.8.  Each HP bank has ~52 pins, so both 13-pin buses fit in one bank and
+still leave room for the PCIe control signals.
 
 ## 4. Pin assignment status
 
