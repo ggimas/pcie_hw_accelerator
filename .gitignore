@@ -1,3 +1,9 @@
+# Private design documentation (lives in pcie_hw_accelerator_docs, never here)
+SPEC.md
+AGENTS.md
+docs/discussions/
+*.transcript.md
+
 # Vivado / Xilinx generated output
 *.cache/
 *.hw/
