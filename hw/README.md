@@ -119,8 +119,8 @@ It also records two corrections to earlier documents:
 * the M.2 Key-M key notch is positions 59-66 (the old table put PCIe lanes
   there); the real lanes are 5/7/11/13, 17/19/23/25, 29/31/35/37 and
   41/43/47/49, with REFCLK on 53/55 and PERST# on 50;
-* the `S80KS5122` is a 1.8 V part, so banks 84/85 must be `LVCMOS18`; the
-  current XDC still says `LVCMOS33`.
+* the `S80KS5122` is a 1.8 V part, so banks 84/85 must be `LVCMOS18`; the XDC
+  and `io_plan.tcl` were corrected on 2026-12-02 (SPEC §1.19.7).
 
 1. KiCad skeleton: done (two projects, M.2 2280 outline, placement, reserved
    areas, net classes, DRC rules).
@@ -134,5 +134,11 @@ It also records two corrections to earlier documents:
 7. Supplier/aggregator ECAD check: recorded in `docs/CAD_SOURCES.md`.
 8. v1 schematic capture: generated connectivity schematic, ERC-clean; netlist
    imported into the PCB (schematic-parity DRC clean, 337 nets).
+9. DDR HyperRAM controller: 48-bit CA word, 2× latency, IDDR/ODDR datapath
+   with an `ASYNC` reset, plus a behavioural S80KS5122 model and a
+   self-checking testbench.  Both the behavioural and the real-primitive
+   simulations pass; synthesis retargets to `IDDRE1`/`OSERDESE3`.  Run
+   `hw/vivado/run_sim.sh`.  Read training, CS# timing at high rates and the
+   real `sys_clk_p/n` pins are still open (SPEC §1.19.7).
 
 Nothing here is approved for fabrication.

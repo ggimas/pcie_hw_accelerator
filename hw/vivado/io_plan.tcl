@@ -28,10 +28,10 @@ open_run synth_1
 # ---------------------------------------------------------------------------
 # IOSTANDARD assignments
 # ---------------------------------------------------------------------------
-# HyperRAM interfaces: HD banks, 3.3 V (LVCMOS33)
+# HyperRAM interfaces: HD banks, 1.8 V (LVCMOS18; S80KS5122 is a 1.8 V part)
 set hr_ports [get_ports {hr0_cs_n hr0_ck hr0_ck_n hr0_dq[*] hr0_rwds hr0_reset_n \
                          hr1_cs_n hr1_ck hr1_ck_n hr1_dq[*] hr1_rwds hr1_reset_n}]
-set_property IOSTANDARD LVCMOS33 $hr_ports
+set_property IOSTANDARD LVCMOS18 $hr_ports
 
 # PCIe control: HP banks, 1.8 V (LVCMOS18)
 set pcie_ctrl_ports [get_ports {perst_n status_led}]
@@ -83,7 +83,7 @@ puts $xdc_file "# 100 MHz PCIe reference clock (differential) from M.2 edge conn
 puts $xdc_file "create_clock -period 10.000 -name sys_clk \[get_ports sys_clk_p\]"
 puts $xdc_file ""
 
-puts $xdc_file "# HyperRAM 0 (bank 84, LVCMOS33)"
+puts $xdc_file "# HyperRAM 0 (bank 84, LVCMOS18; S80KS5122 is 1.8 V)"
 foreach port [get_ports {hr0_cs_n hr0_ck hr0_ck_n hr0_dq[*] hr0_rwds hr0_reset_n}] {
     set pin [get_property PACKAGE_PIN $port]
     set std [get_property IOSTANDARD $port]
@@ -92,7 +92,7 @@ foreach port [get_ports {hr0_cs_n hr0_ck hr0_ck_n hr0_dq[*] hr0_rwds hr0_reset_n
 }
 puts $xdc_file ""
 
-puts $xdc_file "# HyperRAM 1 (bank 85, LVCMOS33)"
+puts $xdc_file "# HyperRAM 1 (bank 85, LVCMOS18; S80KS5122 is 1.8 V)"
 foreach port [get_ports {hr1_cs_n hr1_ck hr1_ck_n hr1_dq[*] hr1_rwds hr1_reset_n}] {
     set pin [get_property PACKAGE_PIN $port]
     set std [get_property IOSTANDARD $port]

@@ -40,5 +40,14 @@ hw/lib/data/au7p_sbvc484_pin_report.json
 *.pb
 vivado_featurestore.json
 
+# xsim / xvlog output produced by running the testbench in-tree
+xsim.dir/
+.xsim/
+webtalk*.jou
+webtalk*.log
+xvlog.log
+xelab.log
+xsim.log
+
 # Regenerable plot output (PCB/schematic previews); see hw/README.md
 hw/plots/

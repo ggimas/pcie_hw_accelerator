@@ -34,11 +34,14 @@ create_project $proj_name $proj_dir -part $part -force
 # Source files.
 add_files -fileset sources_1 [file join $src_dir "au7p_pcie_top.v"]
 add_files -fileset sources_1 [file join $src_dir "hyperram_ctrl.v"]
+set_property source_mgmt_mode None [current_project]
 set_property top $top [get_filesets sources_1]
 
 # Testbenches.
 set tb_dir [file join $script_dir "tb"]
+add_files -fileset sim_1 [file join $tb_dir "hyperram_model.v"]
 add_files -fileset sim_1 [file join $tb_dir "tb_hyperram_ctrl.v"]
+add_files -fileset sim_1 [file join $tb_dir "tb_hyperram_ddr.v"]
 set_property top tb_hyperram_ctrl [get_filesets sim_1]
 
 # PCIe Gen3 x4 endpoint IP (pcie4c_uscale_plus, the only PCIe IP
